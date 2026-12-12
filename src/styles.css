@@ -143,3 +143,5 @@ footer{padding:20px 16px max(20px,env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sidebar{transition:none}}
 @media (max-width:760px){.login{grid-template-columns:minmax(0,1fr)}}
 @media (min-width:601px) and (max-width:1250px){.responsive-cards:before{content:'Geser ke samping bila kolom belum terlihat.';display:block;font-size:12px;color:#475569;padding:4px 0 8px;position:sticky;left:0}}
+
+.mfa-box{border:1px solid #cbd5e1;border-radius:12px;padding:14px;margin:12px 0;background:#f8fafc;overflow-wrap:anywhere}.mfa-box p{font-size:13px;margin:6px 0 12px}.mfa-qr{display:block;width:180px;max-width:100%;height:auto;margin:12px auto}.global-shell #global-members .actions button{white-space:normal}.global-shell #global-members small{display:block;color:#64748b;line-height:1.5;margin:5px 0}

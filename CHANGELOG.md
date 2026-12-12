@@ -15,3 +15,9 @@
 - Grid responsif, kontrol sentuh lebih besar, form dan toolbar membungkus, daftar data dalam format kartu pada HP, tabel preview Excel scroll horizontal.
 - Navigasi cepat dashboard global; form profil dan pengelolaan akses lebih mudah dijangkau; kiosk dengan kontrol keluar tetap terlihat dan autofocus yang tidak menggeser layar.
 - Cache shell 0.4.3; tidak ada migrasi database, perubahan hak akses, atau penghapusan antrean offline.
+
+## 0.4.4 — Secure User Management
+- Super Admin creates Auth accounts directly via Edge Function user-admin (admin, principal, operator, superadmin).
+- Server checks active global role, valid user JWT, MFA AAL2, role allowlist, school and rate limit. Existing setMember also requires MFA.
+- Account linking and audit in one SQL transaction; Auth creation and SQL are separate. Ambiguous linking is reported, never deletes accounts automatically.
+- Responsive forms, school dropdown, secure random password generator, local error feedback. Cache version bump; no data deletion.

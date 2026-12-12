@@ -1,3 +1,6 @@
 project_id = "hadiryuk"
 [functions.whatsapp]
 verify_jwt = false
+
+[functions.user-admin]
+verify_jwt = false
