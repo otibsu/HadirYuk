@@ -9,3 +9,9 @@
 - Independent Super Admin role, global dashboard, school creation, school account mapping, server-side authorization and scoped school workspace.
 - Additive migration and staging RLS test script. Preserves QR, existing tables and local queues.
 - Retains v0.4.1 login and service-worker clone fixes, v0.4.0 Vercel icon type fix.
+
+## 0.4.3 — Responsive UI/UX
+- Sidebar scroll independen, drawer mobile dengan tombol tutup, Escape, focus trap dan pengembalian fokus; navigasi halaman kembali ke atas.
+- Grid responsif, kontrol sentuh lebih besar, form dan toolbar membungkus, daftar data dalam format kartu pada HP, tabel preview Excel scroll horizontal.
+- Navigasi cepat dashboard global; form profil dan pengelolaan akses lebih mudah dijangkau; kiosk dengan kontrol keluar tetap terlihat dan autofocus yang tidak menggeser layar.
+- Cache shell 0.4.3; tidak ada migrasi database, perubahan hak akses, atau penghapusan antrean offline.
