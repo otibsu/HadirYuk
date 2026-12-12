@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const sql=readFileSync(new URL('../supabase/migrations/202612120001_core.sql',import.meta.url),'utf8');
+const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
+test('Supabase is the only backend SDK',()=>{assert.ok(pkg.dependencies['@supabase/supabase-js']);assert.ok(!pkg.dependencies.firebase)});
+test('schema has tenant FK, unique attendance and identity constraint',()=>{assert.match(sql,/unique\(school_id,"personId",date\)/);assert.match(sql,/foreign key\(school_id,"personId"\)/);assert.match(sql,/unique index hy_people_identity/)});
+test('RPC authentication and default-deny grants are explicitly declared',()=>{assert.match(sql,/auth\.uid\(\)/);assert.match(sql,/security definer set search_path=''/);assert.match(sql,/revoke all on function public.hy_action\(text,jsonb\) from public,anon,authenticated/);assert.match(sql,/grant execute on function public.hy_action\(text,jsonb\) to authenticated/);assert.match(sql,/enable row level security/)});
+test('core action allowlist covers previous UI',()=>{for(const name of ['saveSchool','saveClass','savePerson','importPeople','cardAction','saveDevice','scanAttendance','correctAttendance','rolloverYear','savePortrait','getSystemHealth'])assert.ok(sql.includes(`'${name}'`),name)});
+test('summary updates through trigger, and credential QR is retained on update',()=>{assert.match(sql,/create trigger hy_attendance_summary/);assert.match(sql,/update public.hy_people set code=c,name=n/);assert.match(sql,/hy_private\.digest\(q\)/)});

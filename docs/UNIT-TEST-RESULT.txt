@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: QR acak valid dan tidak memuat identitas
+ok 1 - QR acak valid dan tidak memuat identitas
+  ---
+  duration_ms: 1.47639
+  type: 'test'
+  ...
+# Subtest: ID stabil, nol awal tidak hilang
+ok 2 - ID stabil, nol awal tidak hilang
+  ---
+  duration_ms: 0.198413
+  type: 'test'
+  ...
+# Subtest: tanggal mengikuti WIB saat pergantian hari
+ok 3 - tanggal mengikuti WIB saat pergantian hari
+  ---
+  duration_ms: 14.547205
+  type: 'test'
+  ...
+# Subtest: scan masuk pertama, keterlambatan, duplikat tidak jadi pulang
+ok 4 - scan masuk pertama, keterlambatan, duplikat tidak jadi pulang
+  ---
+  duration_ms: 0.44668
+  type: 'test'
+  ...
+# Subtest: key absensi unik menurut orang dan tanggal
+ok 5 - key absensi unik menurut orang dan tanggal
+  ---
+  duration_ms: 0.263669
+  type: 'test'
+  ...
+# Subtest: normalisasi WhatsApp
+ok 6 - normalisasi WhatsApp
+  ---
+  duration_ms: 0.306081
+  type: 'test'
+  ...
+# Subtest: tanggal valid termasuk tahun kabisat
+ok 7 - tanggal valid termasuk tahun kabisat
+  ---
+  duration_ms: 0.247175
+  type: 'test'
+  ...
+# Subtest: validasi tahun ajaran berurutan
+ok 8 - validasi tahun ajaran berurutan
+  ---
+  duration_ms: 0.145044
+  type: 'test'
+  ...
+# Subtest: koreksi hadir dan status terlambat
+ok 9 - koreksi hadir dan status terlambat
+  ---
+  duration_ms: 0.511805
+  type: 'test'
+  ...
+# Subtest: izin/sakit tanpa jam absensi
+ok 10 - izin/sakit tanpa jam absensi
+  ---
+  duration_ms: 0.364979
+  type: 'test'
+  ...
+# Subtest: koreksi hadir terlambat menjadi sakit mengurangi agregat
+ok 11 - koreksi hadir terlambat menjadi sakit mengurangi agregat
+  ---
+  duration_ms: 0.305551
+  type: 'test'
+  ...
+# Subtest: koreksi izin menjadi hadir mengembalikan agregat
+ok 12 - koreksi izin menjadi hadir mengembalikan agregat
+  ---
+  duration_ms: 0.129502
+  type: 'test'
+  ...
+# Subtest: koreksi identik tidak mengubah agregat
+ok 13 - koreksi identik tidak mengubah agregat
+  ---
+  duration_ms: 0.939967
+  type: 'test'
+  ...
+# Subtest: validasi struktural ukuran foto yang diharapkan
+ok 14 - validasi struktural ukuran foto yang diharapkan
+  ---
+  duration_ms: 1.132673
+  type: 'test'
+  ...
+# Subtest: menolak payload non JPEG, terlalu besar, dan base64 tidak canonical
+ok 15 - menolak payload non JPEG, terlalu besar, dan base64 tidak canonical
+  ---
+  duration_ms: 0.26434
+  type: 'test'
+  ...
+# Subtest: Supabase is the only backend SDK
+ok 16 - Supabase is the only backend SDK
+  ---
+  duration_ms: 1.508407
+  type: 'test'
+  ...
+# Subtest: schema has tenant FK, unique attendance and identity constraint
+ok 17 - schema has tenant FK, unique attendance and identity constraint
+  ---
+  duration_ms: 0.243329
+  type: 'test'
+  ...
+# Subtest: RPC authentication and default-deny grants are explicitly declared
+ok 18 - RPC authentication and default-deny grants are explicitly declared
+  ---
+  duration_ms: 0.215729
+  type: 'test'
+  ...
+# Subtest: core action allowlist covers previous UI
+ok 19 - core action allowlist covers previous UI
+  ---
+  duration_ms: 0.235888
+  type: 'test'
+  ...
+# Subtest: summary updates through trigger, and credential QR is retained on update
+ok 20 - summary updates through trigger, and credential QR is retained on update
+  ---
+  duration_ms: 0.279002
+  type: 'test'
+  ...
+# Subtest: mode masuk/pulang dan default legacy
+ok 21 - mode masuk/pulang dan default legacy
+  ---
+  duration_ms: 0.701876
+  type: 'test'
+  ...
+# Subtest: API accepted bukan delivered
+ok 22 - API accepted bukan delivered
+  ---
+  duration_ms: 0.126958
+  type: 'test'
+  ...
+# Subtest: 429 eksplisit maksimal tiga percobaan
+ok 23 - 429 eksplisit maksimal tiga percobaan
+  ---
+  duration_ms: 0.141139
+  type: 'test'
+  ...
+# Subtest: timeout, 5xx, respons ambigu tidak diulang
+ok 24 - timeout, 5xx, respons ambigu tidak diulang
+  ---
+  duration_ms: 0.102441
+  type: 'test'
+  ...
+# Subtest: backoff bertambah dan dibatasi
+ok 25 - backoff bertambah dan dibatasi
+  ---
+  duration_ms: 0.201948
+  type: 'test'
+  ...
+# Subtest: HMAC raw body sah dan tolak perubahan payload
+ok 26 - HMAC raw body sah dan tolak perubahan payload
+  ---
+  duration_ms: 0.635078
+  type: 'test'
+  ...
+# Subtest: status maju dan tidak turun pada webhook urutan terbalik
+ok 27 - status maju dan tidak turun pada webhook urutan terbalik
+  ---
+  duration_ms: 0.216269
+  type: 'test'
+  ...
+# Subtest: webhook sebelum respons dan rekonsiliasi unknown
+ok 28 - webhook sebelum respons dan rekonsiliasi unknown
+  ---
+  duration_ms: 0.095841
+  type: 'test'
+  ...
+# Subtest: callback hanya id hash dan nomor attempt valid
+ok 29 - callback hanya id hash dan nomor attempt valid
+  ---
+  duration_ms: 0.816825
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 125.937439

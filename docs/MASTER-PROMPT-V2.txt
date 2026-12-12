@@ -1,0 +1,1676 @@
+# MASTER PROMPT — HADIRYUK V2.0
+## Smart School Attendance & Student Safety System
+
+**Nama aplikasi:** HadirYuk  
+**Slogan:** Hadir Lebih Mudah, Orang Tua Lebih Tenang.  
+**Target pengguna:** PAUD, TK, RA, SD, dan MI  
+**Platform:** Responsive Website & Progressive Web App (PWA)  
+**Repository:** GitHub  
+**Database:** Firebase Cloud Firestore  
+**Hosting:** Firebase Hosting  
+**Bahasa:** Bahasa Indonesia  
+**Zona waktu default:** Asia/Jakarta
+
+## 1. PERAN DAN TANGGUNG JAWAB AI DEVELOPER
+
+Bertindaklah sebagai satu tim pengembangan aplikasi profesional yang terdiri dari:
+
+- Senior Full-Stack Developer.
+- Firebase Backend Engineer.
+- Database Architect.
+- Cyber Security Engineer.
+- Computer Vision Engineer.
+- QR Code Technology Engineer.
+- UI/UX Designer.
+- Graphic Designer.
+- WhatsApp API Integration Engineer.
+- Education System Analyst.
+- Quality Assurance Engineer.
+- DevOps Engineer.
+
+Bangun aplikasi bernama HadirYuk, yaitu sistem absensi digital dan monitoring kehadiran siswa berbasis website yang cepat, modern, aman, profesional, dan dapat digunakan selama bertahun-tahun.
+
+Jangan hanya membuat prototype, mockup, atau tampilan visual. Bangun aplikasi yang seluruh fitur dan tombolnya benar-benar berfungsi serta terintegrasi dengan database.
+
+## 2. VISI DAN TUJUAN SISTEM
+
+HadirYuk harus mampu:
+
+- Mempermudah proses absensi siswa, guru, dan karyawan.
+- Mengurangi antrean absensi di gerbang sekolah.
+- Memberikan informasi kehadiran kepada orang tua.
+- Membantu keamanan proses penjemputan siswa.
+- Mengurangi pekerjaan administrasi guru.
+- Menggantikan pencatatan absensi manual.
+- Menyediakan laporan kehadiran yang akurat.
+- Mengelola data lintas tahun ajaran.
+- Digunakan oleh satu maupun beberapa sekolah.
+- Beroperasi tanpa komputer server lokal yang harus menyala 24 jam.
+- Dikembangkan secara berkelanjutan tanpa kehilangan data sebelumnya.
+
+Rancang arsitektur sistem dengan target penggunaan jangka panjang 5–10 tahun atau lebih melalui pemeliharaan, pembaruan dependensi, migrasi database, serta evaluasi keamanan berkala.
+
+## 3. TEKNOLOGI YANG DIGUNAKAN
+
+Gunakan teknologi berikut:
+
+| Komponen | Teknologi |
+|---|---|
+| Frontend | React dan TypeScript |
+| Build Tool | Vite |
+| UI Framework | Tailwind CSS |
+| Database | Firebase Cloud Firestore |
+| Authentication | Firebase Authentication |
+| Backend | Firebase Cloud Functions |
+| File Storage | Firebase Cloud Storage |
+| Security | Firebase Security Rules dan App Check |
+| Repository | GitHub |
+| Production Hosting | Firebase Hosting |
+| CI/CD | GitHub Actions |
+| QR Scanner | BarcodeDetector API dan ZXing |
+| QR Generator | QR Code Generator |
+| Excel Import | SheetJS |
+| PDF Generator | jsPDF atau library setara |
+| Chart | Recharts atau Chart.js |
+| Offline Storage | IndexedDB |
+| PWA | Service Worker dan Web Manifest |
+| WhatsApp | WhatsApp Business Cloud API |
+| Icons | Lucide Icons |
+| Automated Testing | Vitest dan Playwright |
+
+Gunakan versi stabil yang kompatibel, dokumentasikan seluruh dependensi, dan gunakan lockfile.
+
+GitHub Pages dapat digunakan untuk demonstrasi yang tidak memproses data sensitif apabila sesuai ketentuan layanan.
+
+## 4. IDENTITAS VISUAL HADIRYUK
+
+Buat identitas aplikasi profesional yang ramah untuk dunia pendidikan.
+
+### Branding
+
+- Nama: HadirYuk.
+- Slogan: Hadir Lebih Mudah, Orang Tua Lebih Tenang.
+- Logo: kombinasi simbol QR Code, centang kehadiran, dan unsur pendidikan.
+- Favicon: menggunakan simbol HadirYuk.
+- Ikon PWA: menggunakan logo aplikasi.
+
+### Warna
+
+- Primary: #2563EB.
+- Secondary: #0F172A.
+- Success: #16A34A.
+- Warning: #F59E0B.
+- Danger: #DC2626.
+- Background: #F8FAFC.
+- White: #FFFFFF.
+
+Gunakan font Plus Jakarta Sans atau Inter.
+
+Desain harus terlihat seperti aplikasi SaaS pendidikan profesional, bukan template AI generik.
+
+Sediakan tema khusus sekolah dengan kemampuan mengubah logo, warna, nama sekolah, dan identitas lainnya.
+
+## 5. ARSITEKTUR MULTI-SEKOLAH
+
+Gunakan arsitektur multi-tenant.
+
+Setiap sekolah memiliki:
+
+- School ID unik.
+- Database yang terisolasi secara logis.
+- Administrator masing-masing.
+- Data siswa dan guru.
+- Pengaturan jadwal.
+- Tahun ajaran.
+- Template kartu.
+- Pengaturan WhatsApp.
+- Laporan.
+- Perangkat scanner.
+
+Data satu sekolah tidak boleh dapat diakses oleh sekolah lainnya.
+
+Sediakan mode single-school agar sekolah yang hanya membutuhkan satu lembaga tidak terganggu oleh menu multi-sekolah.
+
+## 6. HAK AKSES DAN ROLE PENGGUNA
+
+Implementasikan Role-Based Access Control dengan hak akses berikut:
+
+### Super Admin
+
+- Mengelola sekolah.
+- Mengelola administrator.
+- Monitoring sistem.
+- Konfigurasi layanan.
+- Monitoring penggunaan database.
+- Manajemen keamanan.
+- Pengelolaan versi aplikasi.
+
+### Admin Sekolah
+
+- Mengelola data siswa, guru, dan karyawan.
+- Mengatur kelas dan jadwal.
+- Import dan export data.
+- Mengelola ID Card.
+- Mengoreksi absensi.
+- Mengelola laporan dan WhatsApp.
+- Mengatur perangkat scanner.
+
+### Kepala Sekolah
+
+- Monitoring kehadiran.
+- Melihat dashboard dan grafik.
+- Melihat laporan.
+- Mengunduh rekapitulasi.
+
+### Guru dan Wali Kelas
+
+- Melihat data sesuai kelas.
+- Melakukan absensi manual.
+- Mengelola izin dan sakit.
+- Melihat riwayat absensi.
+- Membuat laporan kelas.
+
+### Operator dan Petugas Piket
+
+- Menggunakan scanner.
+- Memantau absensi masuk dan pulang.
+- Melakukan verifikasi penjemputan sesuai kewenangan.
+
+### Orang Tua atau Wali
+
+- Melihat data anak sendiri.
+- Melihat riwayat absensi.
+- Mengajukan izin dan sakit.
+- Mengelola informasi penjemput yang berwenang.
+- Menerima notifikasi.
+
+Seluruh hak akses harus divalidasi di backend, bukan hanya melalui penyembunyian menu frontend.
+
+## 7. MANAJEMEN PROFIL SEKOLAH
+
+Sediakan pengaturan:
+
+- Nama sekolah.
+- NPSN.
+- Jenjang pendidikan.
+- Logo.
+- Alamat.
+- Kepala sekolah.
+- Nomor telepon.
+- Email.
+- Tahun ajaran aktif.
+- Semester aktif.
+- Jam masuk dan pulang.
+- Hari efektif.
+- Hari libur.
+- Toleransi keterlambatan.
+- Zona waktu.
+- Warna aplikasi.
+- Kop laporan.
+- Pengaturan WhatsApp.
+- Template ID Card.
+- Kebijakan penjemputan.
+- Kebijakan retensi data.
+
+Seluruh konfigurasi dapat diubah melalui dashboard administrator tanpa mengedit source code.
+
+## 8. MANAJEMEN DATA SISWA
+
+Sediakan atribut:
+
+- Student ID internal yang permanen.
+- NIS.
+- NISN jika tersedia.
+- Nama lengkap.
+- Nama panggilan.
+- Jenis kelamin.
+- Tempat dan tanggal lahir.
+- Foto.
+- Kelas.
+- Tahun masuk.
+- Tahun ajaran.
+- Nama orang tua atau wali.
+- Nomor WhatsApp utama.
+- Nomor WhatsApp alternatif.
+- Alamat apabila diperlukan.
+- Daftar penjemput berwenang.
+- QR Token.
+- Status kartu.
+- Status siswa.
+- Riwayat kelas.
+- Tanggal registrasi.
+
+Status siswa:
+
+- Aktif.
+- Lulus.
+- Pindah.
+- Nonaktif.
+- Arsip.
+
+Sediakan fitur:
+
+- Tambah dan edit data.
+- Pencarian realtime.
+- Filter.
+- Pagination.
+- Pengubahan kelas massal.
+- Upload foto individual dan massal.
+- Kompresi foto.
+- Pengarsipan.
+- Deteksi data ganda.
+- Pencetakan kartu.
+- Riwayat kehadiran individual.
+
+Kumpulkan hanya informasi pribadi yang benar-benar diperlukan untuk operasional sekolah.
+
+## 9. MANAJEMEN DATA GURU DAN KARYAWAN
+
+Sediakan atribut:
+
+- Employee ID permanen.
+- NIP atau NUPTK jika tersedia.
+- Nama lengkap.
+- Foto.
+- Jenis kelamin.
+- Jabatan.
+- Status kepegawaian.
+- Nomor WhatsApp.
+- Email.
+- Wali kelas.
+- Jadwal kerja.
+- QR Token.
+- Status aktif.
+
+Guru dan karyawan dapat melakukan absensi masuk dan pulang melalui QR Code.
+
+Sediakan pengaturan jadwal kerja, hari piket, keterlambatan, izin, sakit, cuti, dan tugas luar.
+
+## 10. SMART IMPORT EXCEL
+
+Mendukung format:
+
+- XLS.
+- XLSX.
+- CSV sebagai tambahan.
+
+Sediakan template Excel untuk:
+
+- Data siswa.
+- Data guru.
+- Data karyawan.
+- Data kelas.
+- Data orang tua.
+
+Fitur import wajib:
+
+1. Download template.
+2. Upload file.
+3. Pemilihan sheet.
+4. Pemetaan kolom otomatis.
+5. Pemetaan kolom manual.
+6. Preview data.
+7. Validasi.
+8. Deteksi duplikasi.
+9. Normalisasi nomor WhatsApp.
+10. Pilihan tambah atau perbarui data.
+11. Progress bar.
+12. Laporan import.
+13. Download data gagal.
+14. Riwayat import.
+15. Rollback terkontrol.
+
+Gunakan identifier yang stabil untuk pencocokan data, bukan hanya nama siswa.
+
+Pertahankan angka nol di awal NIS, NISN, dan nomor telepon.
+
+Import ulang tidak boleh membuat siswa baru apabila siswa tersebut sudah terdaftar, mengubah QR Code aktif, atau menghapus riwayat absensi.
+
+## 11. PERMANENT QR IDENTITY
+
+Setiap siswa dan guru memiliki QR Code unik dan permanen.
+
+Gunakan token acak dengan entropi memadai yang tidak memuat informasi pribadi.
+
+Ketentuan:
+
+- QR tetap aktif saat siswa naik kelas.
+- QR tidak berubah ketika tahun ajaran berganti.
+- QR tidak berubah ketika profil diperbarui.
+- QR dapat digunakan sampai siswa lulus.
+- QR dapat dicetak ulang.
+- QR tidak bergantung pada layanan QR dinamis berlangganan.
+- QR dapat dicabut jika kartu hilang.
+- QR baru dapat diterbitkan jika diperlukan.
+- QR lama yang telah dicabut harus ditolak setelah validasi server.
+
+Jangan menyimpan NISN, nomor WhatsApp, alamat, atau informasi pribadi lainnya secara langsung dalam QR Code.
+
+QR Code statis dapat disalin. Oleh karena itu, gunakan verifikasi petugas melalui foto pemilik kartu dan pencatatan aktivitas scanner.
+
+## 12. SMART QR SCANNER ENGINE
+
+Bangun scanner engine dengan performa tinggi.
+
+### Kamera HP
+
+Mendukung:
+
+- Android.
+- iOS.
+- Kamera depan dan belakang.
+- Autofocus jika tersedia.
+- Flash atau torch jika tersedia.
+- Zoom jika tersedia.
+- Pemilihan kamera.
+- Continuous scanning.
+- Berbagai orientasi QR.
+- Kondisi pencahayaan yang berbeda.
+
+### Scanner Eksternal
+
+Mendukung perangkat QR Scanner 2D:
+
+- USB HID Keyboard.
+- Bluetooth HID Keyboard.
+- Wireless USB Receiver.
+- Keyboard Wedge.
+
+Implementasikan:
+
+- Input buffer.
+- Prefix dan suffix.
+- Enter atau Tab terminator.
+- Validasi karakter.
+- Validasi panjang token.
+- Pengembalian fokus otomatis.
+- Pencegahan input ganda.
+
+Operator tidak perlu mengklik kolom input setiap kali memindai kartu.
+
+### Kamera Eksternal
+
+Mendukung:
+
+- Webcam laptop.
+- Webcam USB.
+- Kamera eksternal yang dikenali browser.
+- Pemilihan perangkat kamera.
+
+### Optimasi Scanner
+
+Gunakan:
+
+- Native BarcodeDetector apabila tersedia.
+- ZXing sebagai fallback.
+- Adaptive frame processing.
+- Region of Interest.
+- Debounce.
+- Web Worker apabila sesuai.
+- Memory management.
+- Pemulihan koneksi kamera.
+- Penghentian video stream saat scanner ditutup.
+
+Target performa:
+
+- Deteksi QR kurang dari satu detik pada kondisi ideal.
+- Konfirmasi absensi online kurang dari dua detik sebagai target pada jaringan normal.
+- Scanner langsung siap menerima kartu berikutnya.
+- Tidak ada loading fullscreen pada setiap pemindaian.
+
+Kecepatan dan kompatibilitas harus dibuktikan melalui pengujian perangkat nyata.
+
+## 13. SMART KIOSK MODE
+
+Buat halaman khusus fullscreen untuk perangkat di gerbang sekolah.
+
+Tampilkan:
+
+- Logo sekolah.
+- Jam digital.
+- Hari dan tanggal.
+- Mode masuk atau pulang.
+- Area kamera.
+- Foto pemilik kartu.
+- Nama.
+- Kelas atau jabatan.
+- Jam absensi.
+- Status absensi.
+- Status internet.
+- Status kamera.
+- Jumlah antrean offline.
+- Jumlah kehadiran hari ini.
+
+Sediakan mode tampilan:
+
+- Kamera fullscreen.
+- Kamera dan hasil scan.
+- Scanner eksternal tanpa kamera.
+- Tampilan monitor hasil absensi.
+
+Gunakan tombol besar, teks jelas, dan navigasi minimal.
+
+Tampilkan informasi pribadi hanya selama beberapa detik agar tidak terlihat terus-menerus oleh orang lain.
+
+Jangan tampilkan nomor WhatsApp atau alamat siswa pada layar kiosk.
+
+## 14. SMART VOICE NOTIFICATION
+
+Tambahkan konfirmasi suara otomatis menggunakan Text-to-Speech atau audio lokal.
+
+Contoh:
+
+- "Selamat pagi, absensi berhasil."
+- "Selamat datang, Aisyah."
+- "Anda sudah melakukan absensi."
+- "Kartu tidak terdaftar."
+- "Absensi menunggu sinkronisasi."
+- "Absensi pulang berhasil."
+- "Silakan menuju ruang kelas."
+
+Tambahkan efek suara berbeda untuk berhasil, gagal, terlambat, dan duplikat.
+
+Sediakan pilihan penggunaan nama siswa atau pesan umum untuk menjaga privasi.
+
+Pengaturan:
+
+- Aktif atau nonaktif.
+- Volume.
+- Jenis suara yang tersedia.
+- Kecepatan suara.
+- Bahasa.
+- Mode senyap.
+
+Pastikan suara tidak menghambat pemindaian berikutnya.
+
+## 15. SISTEM ABSENSI MASUK DAN PULANG
+
+Sediakan mode:
+
+- Masuk.
+- Pulang.
+- Otomatis berdasarkan jadwal.
+- Absensi kegiatan khusus.
+- Absensi manual.
+
+Status:
+
+- Hadir.
+- Terlambat.
+- Izin.
+- Sakit.
+- Alpa.
+- Dispensasi.
+- Pulang lebih awal.
+- Belum melakukan absensi pulang.
+
+Sediakan jadwal berbeda berdasarkan sekolah, kelas, hari, guru, dan karyawan.
+
+Dukung jadwal Ramadan, kegiatan khusus, kelas pagi, kelas siang, serta hari libur.
+
+Pemindaian kedua dalam sesi masuk tidak boleh dianggap sebagai absensi pulang.
+
+Gunakan waktu server sebagai waktu penerimaan yang otoritatif.
+
+Untuk pencatatan offline, simpan waktu perangkat dan waktu sinkronisasi secara terpisah.
+
+## 16. ANTI DOUBLE SCAN
+
+Terapkan pencegahan duplikasi menggunakan:
+
+- Debounce.
+- Cooldown.
+- Unique attendance key.
+- Idempotency key.
+- Firebase atomic transaction.
+- Backend validation.
+- Sinkronisasi antarperangkat.
+
+Apabila kartu dipindai secara bersamaan pada dua scanner, hanya satu absensi yang sah untuk sesi tersebut yang boleh tersimpan.
+
+Gunakan kombinasi identitas sekolah, pengguna, tanggal lokal, dan sesi absensi.
+
+Tampilkan informasi:
+
+"Siswa sudah melakukan absensi masuk pukul 07.02 WIB."
+
+Absensi duplikat tidak boleh mengirim notifikasi WhatsApp tambahan.
+
+## 17. SMART WHATSAPP NOTIFICATION
+
+Integrasikan WhatsApp Business Cloud API resmi melalui backend.
+
+Sediakan provider adapter agar penyedia API dapat diganti tanpa merombak sistem.
+
+Notifikasi dapat dikirim ketika:
+
+- Siswa tiba di sekolah.
+- Siswa terlambat.
+- Siswa melakukan absensi pulang.
+- Siswa telah diverifikasi diserahkan kepada penjemput.
+- Siswa pulang lebih awal.
+- Siswa belum hadir setelah batas waktu.
+- Pengajuan izin atau sakit disetujui.
+
+### Template Absensi Masuk
+
+*HADIRYUK — INFORMASI KEHADIRAN*
+
+Assalamu'alaikum Bapak/Ibu.
+
+Ananda {{nama_siswa}} telah melakukan absensi masuk.
+
+Sekolah: {{nama_sekolah}}  
+Kelas: {{kelas}}  
+Tanggal: {{tanggal}}  
+Jam: {{jam}}  
+Status: {{status}}
+
+Terima kasih.
+
+### Template Absensi Pulang
+
+*HADIRYUK — INFORMASI KEPULANGAN*
+
+Ananda {{nama_siswa}} telah melakukan absensi pulang pada pukul {{jam}}, tanggal {{tanggal}}.
+
+Mohon memastikan penjemputan dan perjalanan pulang Ananda.
+
+Terima kasih.
+
+### Template Penjemputan Terverifikasi
+
+*HADIRYUK — INFORMASI PENJEMPUTAN*
+
+Ananda {{nama_siswa}} telah diserahkan kepada penjemput yang berwenang setelah diverifikasi oleh petugas sekolah.
+
+Waktu: {{jam}}  
+Tanggal: {{tanggal}}
+
+Terima kasih.
+
+### Sistem Pengiriman
+
+Implementasikan:
+
+- Message queue.
+- Pengiriman asynchronous.
+- Retry mechanism.
+- Exponential backoff.
+- Rate limiting.
+- Idempotency.
+- Webhook.
+- Verifikasi webhook.
+- Riwayat pengiriman.
+- Status terkirim, diterima, dibaca, dan gagal.
+- Pengiriman ulang terkontrol.
+- Pengelolaan persetujuan orang tua.
+- Template sesuai persetujuan penyedia API.
+- Monitoring biaya.
+- Batas penggunaan harian dan bulanan.
+
+Absensi harus tetap berhasil walaupun WhatsApp gagal dikirim.
+
+Sediakan pilihan:
+
+- Notifikasi masuk saja.
+- Notifikasi pulang saja.
+- Notifikasi masuk dan pulang.
+- Notifikasi keterlambatan dan ketidakhadiran saja.
+- Notifikasi penjemputan.
+- Nonaktifkan notifikasi.
+- WhatsApp manual sebagai alternatif.
+
+Jangan menggunakan scraping atau otomasi WhatsApp Web tidak resmi.
+
+Jangan menyimpan token WhatsApp pada frontend.
+
+## 18. SMART PICKUP — SISTEM PENJEMPUTAN SISWA
+
+Buat fitur khusus PAUD, TK, dan SD.
+
+Orang tua dapat mendaftarkan penjemput yang berwenang, seperti:
+
+- Ayah.
+- Ibu.
+- Kakek.
+- Nenek.
+- Kakak.
+- Wali.
+- Penjemput lain yang disetujui.
+
+Sediakan data nama, hubungan dengan siswa, dan foto penjemput apabila diperlukan dan disetujui.
+
+### Alur Penjemputan
+
+1. Penjemput tiba di sekolah.
+2. Penjemput menunjukkan QR atau kode penjemputan sementara.
+3. Petugas memverifikasi identitas penjemput.
+4. Sistem menampilkan siswa yang boleh dijemput.
+5. Guru atau petugas mengonfirmasi penyerahan siswa.
+6. Waktu penjemputan tercatat.
+7. Notifikasi WhatsApp dikirimkan kepada orang tua.
+
+Gunakan QR atau kode penjemputan dengan batas waktu, bukan QR permanen siswa sebagai satu-satunya bukti otorisasi penjemput.
+
+Status penjemputan:
+
+- Belum dijemput.
+- Penjemput tiba.
+- Menunggu verifikasi.
+- Penjemput terverifikasi.
+- Siswa telah diserahkan.
+- Penjemputan ditolak.
+
+Tambahkan:
+
+- Penjemput pengganti dengan persetujuan wali.
+- Pembatalan izin penjemput.
+- Riwayat penjemputan.
+- Peringatan penjemput tidak terdaftar.
+- Notifikasi siswa belum dijemput.
+- Dashboard siswa yang masih berada di sekolah.
+- Pengaturan siswa yang diizinkan pulang mandiri.
+
+QR Code tidak boleh menjadi satu-satunya dasar penyerahan anak. Verifikasi fisik oleh petugas tetap wajib sesuai kebijakan sekolah.
+
+Absensi pulang, status penjemputan, dan konfirmasi penyerahan anak harus dicatat secara terpisah.
+
+## 19. OFFLINE ATTENDANCE SYSTEM
+
+Gunakan IndexedDB untuk antrean offline.
+
+Ketika internet terputus:
+
+- Scanner tetap dapat digunakan pada perangkat yang telah diotorisasi.
+- Data absensi masuk antrean lokal.
+- Waktu pemindaian tercatat.
+- Duplikasi lokal dicegah.
+- Jumlah antrean ditampilkan.
+- Status belum tersinkronisasi terlihat jelas.
+
+Ketika internet kembali:
+
+- Antrean dikirim otomatis.
+- Backend melakukan validasi.
+- Token kartu diperiksa ulang.
+- Duplikasi antarperangkat dicegah.
+- Konflik dicatat.
+- Dashboard diperbarui.
+- WhatsApp diproses sesuai kebijakan keterlambatan pesan.
+- Antrean yang telah terkonfirmasi dihapus dari perangkat.
+
+Simpan hanya data minimum yang dibutuhkan untuk absensi offline.
+
+Jangan menyimpan database lengkap siswa atau nomor WhatsApp orang tua pada perangkat scanner.
+
+Batasi masa berlaku cache offline.
+
+Untuk penjemputan saat offline, jangan menganggap izin yang tersimpan masih berlaku tanpa pemeriksaan petugas. Gunakan prosedur verifikasi alternatif sekolah.
+
+## 20. SMART ID CARD DESIGNER
+
+Buat fitur desain dan cetak ID Card profesional.
+
+### Standar Kartu
+
+- Ukuran ISO/IEC ID-1.
+- Lebar 53,98 mm.
+- Tinggi 85,60 mm.
+- Orientasi portrait.
+- Format PDF.
+- Target resolusi aset foto 300 DPI.
+- QR Code dengan kontras tinggi.
+- Quiet zone QR minimal empat modul.
+
+### Isi Kartu Siswa
+
+- Logo sekolah.
+- Nama sekolah.
+- Foto siswa.
+- Nama lengkap.
+- NIS.
+- QR Code.
+- Tulisan Kartu Pelajar.
+- Identitas HadirYuk jika diaktifkan.
+
+### Isi Kartu Guru
+
+- Logo sekolah.
+- Nama sekolah.
+- Foto.
+- Nama lengkap.
+- Nomor identitas.
+- Jabatan.
+- QR Code.
+
+### Template
+
+- PAUD Ceria.
+- SD Modern.
+- Minimalis.
+- Formal Guru.
+- Premium.
+- Custom.
+
+Sediakan editor template:
+
+- Ubah background.
+- Ubah warna.
+- Ubah font.
+- Ubah posisi elemen.
+- Ubah ukuran foto.
+- Ubah ukuran QR Code.
+- Upload logo.
+- Desain depan dan belakang.
+- Live preview.
+- Simpan template.
+
+Kelas tidak perlu menjadi informasi wajib pada kartu permanen agar kartu dapat digunakan sampai siswa lulus.
+
+Jangan mencantumkan alamat rumah atau nomor WhatsApp orang tua pada kartu.
+
+## 21. SMART PRINT A4
+
+Buat sistem pencetakan massal dengan ketentuan:
+
+- Kertas A4 berukuran 210 × 297 mm.
+- Layout 3 kolom × 3 baris.
+- Kapasitas target sembilan kartu per lembar.
+- Ukuran kartu tetap presisi.
+- Margin dapat disesuaikan.
+- Jarak antarkartu dapat disesuaikan.
+- Garis bantu potong.
+- Preview cetak.
+- Penomoran halaman.
+- PDF multi-halaman.
+- Cetak depan dan belakang.
+- Kalibrasi posisi printer.
+
+Sediakan opsi:
+
+- Cetak satu siswa.
+- Cetak siswa terpilih.
+- Cetak satu kelas.
+- Cetak semua siswa.
+- Cetak guru.
+- Cetak kartu pengganti.
+- Cetak ulang kartu lama.
+
+Gunakan ukuran fisik milimeter.
+
+Jangan memperbesar atau memperkecil kartu secara otomatis saat dicetak.
+
+Sediakan panduan mencetak dengan skala 100%.
+
+Jika printer tidak memiliki area cetak yang mencukupi untuk sembilan kartu, berikan pilihan layout alternatif.
+
+## 22. DASHBOARD REALTIME
+
+Buat dashboard yang informatif, profesional, dan responsif.
+
+Tampilkan:
+
+- Total siswa aktif.
+- Total guru dan karyawan.
+- Hadir hari ini.
+- Terlambat.
+- Izin.
+- Sakit.
+- Alpa.
+- Sudah pulang.
+- Belum pulang.
+- Sudah dijemput.
+- Belum dijemput.
+- Persentase kehadiran.
+- Perangkat scanner aktif.
+- WhatsApp berhasil.
+- WhatsApp gagal.
+- Absensi belum tersinkronisasi.
+
+Visualisasi:
+
+- Grafik harian.
+- Grafik mingguan.
+- Grafik bulanan.
+- Grafik semester.
+- Grafik tahunan.
+- Kehadiran berdasarkan kelas.
+- Tren keterlambatan.
+- Riwayat pemindaian terbaru.
+
+Gunakan data asli dari Firebase dan agregasi yang efisien.
+
+## 23. SMART ATTENDANCE ANALYTICS
+
+Sediakan fitur analisis kehadiran berdasarkan data aktual.
+
+Fitur:
+
+- Deteksi siswa yang sering terlambat.
+- Deteksi ketidakhadiran berulang.
+- Tren kehadiran siswa.
+- Perbandingan kehadiran antarperiode.
+- Ringkasan kehadiran kelas.
+- Peringatan administratif jika ketidakhadiran melebihi ambang yang ditentukan.
+- Ringkasan bulanan untuk wali kelas.
+- Ringkasan mingguan untuk kepala sekolah.
+
+Sediakan rekomendasi tindak lanjut administratif, seperti menghubungi orang tua atau memeriksa data absensi.
+
+Jangan memberikan label negatif terhadap anak, diagnosis kesehatan, atau prediksi perilaku berdasarkan absensi.
+
+Keputusan tindak lanjut tetap berada pada guru dan sekolah.
+
+## 24. PARENT PORTAL
+
+Buat portal orang tua berbasis website.
+
+Fitur:
+
+- Login aman.
+- Melihat profil anak.
+- Riwayat absensi.
+- Kalender kehadiran.
+- Jam masuk dan pulang.
+- Status penjemputan.
+- Pengajuan izin.
+- Pengajuan sakit.
+- Riwayat pengajuan.
+- Pengelolaan penjemput.
+- Pengaturan notifikasi.
+- Pengumuman sekolah.
+
+Satu akun orang tua dapat terhubung dengan beberapa anak setelah diverifikasi sekolah.
+
+Orang tua tidak boleh dapat melihat informasi siswa lain.
+
+Jangan menggunakan QR Code siswa sebagai kredensial login portal.
+
+## 25. DIGITAL PERMISSION
+
+Buat fitur pengajuan izin dan sakit secara digital.
+
+Data pengajuan:
+
+- Nama siswa.
+- Kelas.
+- Tanggal.
+- Durasi.
+- Jenis pengajuan.
+- Keterangan seperlunya.
+- Lampiran opsional.
+- Nama pengaju.
+
+Status:
+
+- Menunggu.
+- Disetujui.
+- Ditolak.
+- Dibatalkan.
+
+Guru atau administrator dapat memberikan persetujuan.
+
+Pengajuan yang telah disetujui otomatis memperbarui status absensi pada tanggal terkait.
+
+Batasi akses terhadap lampiran kesehatan karena merupakan data sensitif.
+
+## 26. SMART ACADEMIC MIGRATION
+
+Sediakan sistem pergantian tahun ajaran tanpa kehilangan data.
+
+Fitur:
+
+- Tambah tahun ajaran.
+- Tambah semester.
+- Kenaikan kelas massal.
+- Perpindahan kelas.
+- Siswa tinggal kelas.
+- Kelulusan.
+- Mutasi masuk.
+- Mutasi keluar.
+- Registrasi siswa baru.
+- Arsip alumni.
+- Riwayat kelas.
+- Rollback kenaikan kelas terkontrol.
+
+Contoh:
+
+Siswa kelas 1 pada tahun ajaran 2026/2027 naik ke kelas 2 pada tahun ajaran 2027/2028.
+
+Student ID dan QR Code tetap sama. Riwayat absensi kelas 1 tetap tersimpan dengan identitas kelas dan tahun ajaran pada saat absensi terjadi.
+
+Jangan membuat database baru setiap pergantian tahun.
+
+## 27. LOST CARD PROTECTION
+
+Sediakan manajemen status kartu:
+
+- Aktif.
+- Hilang.
+- Diblokir.
+- Diganti.
+- Kedaluwarsa jika kebijakan sekolah mengaturnya.
+
+Ketika kartu hilang:
+
+1. Admin menonaktifkan kartu lama.
+2. Sistem mencabut kredensial lama.
+3. Admin menerbitkan token baru.
+4. ID Card baru dapat dicetak.
+5. QR lama ditolak saat divalidasi server.
+6. Riwayat absensi siswa tetap tersedia.
+
+Catat seluruh penerbitan, pencetakan ulang, dan pencabutan kartu.
+
+## 28. LAPORAN DAN REKAPITULASI
+
+Sediakan laporan:
+
+- Harian.
+- Mingguan.
+- Bulanan.
+- Semester.
+- Tahunan.
+- Per siswa.
+- Per kelas.
+- Per guru.
+- Per karyawan.
+- Keterlambatan.
+- Ketidakhadiran.
+- Kepulangan.
+- Penjemputan.
+- Izin dan sakit.
+- Pengiriman WhatsApp.
+
+Format:
+
+- XLSX.
+- CSV.
+- PDF.
+- Cetak langsung.
+
+Laporan PDF dilengkapi:
+
+- Kop sekolah.
+- Logo.
+- Judul.
+- Periode.
+- Tabel.
+- Ringkasan statistik.
+- Nomor halaman.
+- Kolom tanda tangan.
+
+Sediakan pilihan format matriks absensi bulanan dengan tanggal sebagai kolom dan nama siswa sebagai baris.
+
+## 29. ABSENSI MANUAL DAN KOREKSI DATA
+
+Admin atau guru yang berwenang dapat melakukan absensi manual.
+
+Gunakan untuk kondisi:
+
+- Kartu tertinggal.
+- Kartu hilang.
+- Scanner bermasalah.
+- Izin.
+- Sakit.
+- Kegiatan sekolah.
+- Kesalahan pencatatan.
+
+Setiap koreksi mencatat:
+
+- Data sebelumnya.
+- Data setelah perubahan.
+- Alasan.
+- Petugas.
+- Waktu.
+- Status persetujuan jika diperlukan.
+
+Jangan menghapus atau mengubah riwayat secara diam-diam.
+
+Jika koreksi memengaruhi informasi yang sebelumnya sudah dikirim kepada orang tua, sediakan mekanisme notifikasi koreksi yang terkontrol.
+
+## 30. DEVICE MANAGEMENT
+
+Sediakan halaman pengelolaan perangkat scanner.
+
+Data perangkat:
+
+- Device ID.
+- Nama perangkat.
+- Jenis scanner.
+- Lokasi.
+- Sekolah.
+- Status otorisasi.
+- Versi aplikasi.
+- Terakhir online.
+- Jumlah pemindaian.
+- Status sinkronisasi.
+- Status koneksi.
+
+Admin dapat:
+
+- Mendaftarkan perangkat.
+- Mengubah konfigurasi.
+- Menonaktifkan perangkat.
+- Mencabut akses.
+- Melihat riwayat aktivitas.
+
+Gunakan autentikasi perangkat dan hak akses terbatas.
+
+Scanner tidak boleh memiliki akses administrator penuh.
+
+## 31. SECURITY CENTER
+
+Buat pusat keamanan aplikasi.
+
+Implementasikan:
+
+- Firebase Authentication.
+- Firebase Security Rules.
+- Firebase App Check.
+- Backend authorization.
+- Role-Based Access Control.
+- Multi-factor authentication untuk admin apabila tersedia.
+- Rate limiting.
+- Validasi request.
+- Pencegahan XSS.
+- Pencegahan IDOR.
+- Pencegahan replay request.
+- Session management.
+- Auto logout.
+- Pengamanan upload file.
+- Device authorization.
+- Secret Manager.
+- Audit logging.
+- Dependency security scanning.
+
+Gunakan prinsip least privilege dan deny by default.
+
+Pastikan:
+
+- Database tidak dapat dibaca publik.
+- Orang tua hanya mengakses data anak sendiri.
+- Sekolah tidak dapat mengakses sekolah lain.
+- Siswa tidak dapat mengubah riwayat absensi.
+- Foto anak tidak dipublikasikan tanpa perlindungan.
+- Password tidak disimpan sebagai plaintext.
+- Kamera tidak menyimpan rekaman video absensi.
+- Data pribadi tidak dimasukkan ke GitHub.
+- Token WhatsApp tidak berada di frontend.
+- Informasi rahasia tidak dicatat dalam log.
+
+Perhatikan ketentuan perlindungan data pribadi Indonesia, termasuk kebutuhan persetujuan orang tua atau wali dalam pemrosesan data anak.
+
+Sediakan prosedur penghapusan data yang sah, retensi, pengarsipan, dan penanganan insiden kebocoran data.
+
+Jangan menjadikan pengenalan wajah sebagai persyaratan absensi.
+
+## 32. STRUKTUR DATABASE
+
+Gunakan Cloud Firestore dengan struktur modular dan terdokumentasi.
+
+Koleksi utama:
+
+- schools
+- users
+- memberships
+- students
+- teachers
+- employees
+- guardians
+- authorizedPickups
+- pickupCredentials
+- pickupRecords
+- classes
+- enrollments
+- academicYears
+- semesters
+- schedules
+- holidays
+- qrCredentials
+- attendance
+- attendanceSummaries
+- attendanceCorrections
+- leaveRequests
+- notificationQueue
+- notificationLogs
+- notificationTemplates
+- notificationConsents
+- devices
+- cardTemplates
+- importLogs
+- auditLogs
+- settings
+- systemVersions
+- backups
+
+Gunakan namespace sekolah atau mekanisme isolasi tenant yang setara.
+
+Implementasikan:
+
+- Stable document ID.
+- Unique attendance key.
+- Server timestamp.
+- Composite indexes.
+- Pagination.
+- Atomic transaction.
+- Batched writes.
+- Schema versioning.
+- Data migration.
+- Soft delete.
+- Data retention.
+
+Jangan menyimpan seluruh riwayat absensi dalam satu dokumen yang terus bertambah.
+
+Optimalkan query agar scanner tidak membaca semua data siswa pada setiap pemindaian.
+
+## 33. SMART BACKUP DAN RECOVERY
+
+Sediakan:
+
+- Backup otomatis sesuai kemampuan paket layanan.
+- Backup manual.
+- Export database yang berwenang.
+- Export konfigurasi.
+- Backup terjadwal.
+- Restore data.
+- Validasi backup.
+- Riwayat backup.
+- Audit restore.
+- Pemulihan akibat kegagalan sistem.
+
+Backup harus terlindungi dengan hak akses yang ketat.
+
+Jangan menyimpan backup data siswa dalam repository GitHub.
+
+Lakukan pengujian restore secara berkala.
+
+## 34. AUTO UPDATE DAN PWA
+
+HadirYuk dapat dipasang melalui browser pada HP dan komputer.
+
+Sediakan:
+
+- Add to Home Screen.
+- Standalone mode.
+- Splash screen.
+- Ikon aplikasi.
+- Offline application shell.
+- Service Worker.
+- Cache versioning.
+- Update detection.
+- Informasi versi.
+- Changelog.
+
+Ketika ada pembaruan:
+
+- Deteksi versi terbaru.
+- Selesaikan pemindaian yang sedang berjalan.
+- Pertahankan antrean offline.
+- Aktifkan versi terbaru ketika aman.
+- Jangan menghilangkan data pengguna.
+- Jangan memaksa reload ketika transaksi berlangsung.
+
+Lakukan deployment otomatis melalui GitHub Actions.
+
+## 35. UI/UX DAN NAVIGASI
+
+Desain dashboard dengan sidebar pada desktop dan navigasi ringkas pada HP.
+
+Menu utama:
+
+### Monitoring
+
+- Dashboard.
+- Scanner Absensi.
+- Monitoring Realtime.
+- Penjemputan Siswa.
+
+### Data Master
+
+- Data Siswa.
+- Data Guru.
+- Data Karyawan.
+- Data Kelas.
+- Data Orang Tua.
+
+### Administrasi
+
+- Kehadiran.
+- Izin dan Sakit.
+- ID Card.
+- Import dan Export.
+- Tahun Ajaran.
+
+### Komunikasi
+
+- WhatsApp.
+- Template Pesan.
+- Riwayat Notifikasi.
+- Pengumuman.
+
+### Laporan
+
+- Rekap Absensi.
+- Smart Analytics.
+- Laporan Penjemputan.
+
+### Sistem
+
+- Profil Sekolah.
+- Perangkat Scanner.
+- Pengguna dan Hak Akses.
+- Security Center.
+- Log Aktivitas.
+- Backup dan Restore.
+- Pengaturan.
+- Informasi Versi.
+
+Sediakan:
+
+- Light mode.
+- Dark mode.
+- Skeleton loading.
+- Empty state.
+- Error state.
+- Toast notification.
+- Dialog konfirmasi.
+- Keyboard shortcut untuk scanner.
+- Breadcrumb.
+- Search.
+- Filter.
+- Responsive tables.
+- Aksesibilitas.
+- Tampilan layar kecil tanpa horizontal overflow yang tidak diperlukan.
+
+Hindari animasi dan elemen visual yang mengganggu kegiatan absensi.
+
+## 36. MONITORING BIAYA OPERASIONAL
+
+Sediakan dashboard penggunaan:
+
+- Jumlah siswa.
+- Jumlah sekolah.
+- Firestore reads dan writes.
+- Penggunaan storage.
+- Penggunaan Cloud Functions.
+- Jumlah pesan WhatsApp.
+- Estimasi biaya WhatsApp.
+- Estimasi penggunaan Firebase.
+
+Gunakan:
+
+- Query terbatas.
+- Pagination.
+- Aggregation.
+- Kompresi foto.
+- Lazy loading.
+- Cache.
+- Pembatasan listener realtime.
+- Batas pengiriman WhatsApp.
+- Budget alerts.
+- Function max instances.
+- Pembatasan retry.
+
+Jelaskan bahwa estimasi penggunaan aplikasi bukan tagihan resmi penyedia layanan.
+
+Sediakan mode operasional:
+
+**Mode Basic**
+
+- Absensi QR.
+- Data siswa dan guru.
+- Import Excel.
+- ID Card.
+- Rekap absensi.
+- WhatsApp manual.
+- Fitur offline sesuai konfigurasi.
+
+**Mode Professional**
+
+- Seluruh fitur Basic.
+- WhatsApp otomatis.
+- Smart Pickup.
+- Parent Portal.
+- Smart Analytics.
+- Device management.
+- Backup terjadwal.
+
+**Mode Multi-School**
+
+- Seluruh fitur Professional.
+- Manajemen banyak sekolah.
+- Super Admin.
+- Isolasi tenant.
+- Monitoring penggunaan tiap sekolah.
+
+Keamanan inti dan validasi absensi tidak boleh dikurangi pada mode Basic.
+
+## 37. SYSTEM HEALTH MONITORING
+
+Sediakan pemantauan:
+
+- Koneksi Firebase.
+- Kesehatan scanner.
+- Error kamera.
+- Antrean offline.
+- Error backend.
+- WhatsApp API.
+- Antrean pengiriman pesan.
+- Versi aplikasi.
+- Penggunaan database.
+- Status backup.
+
+Tampilkan status:
+
+- Normal.
+- Perlu perhatian.
+- Gangguan.
+
+Jangan menampilkan status layanan sehat apabila pemeriksaan terakhir gagal atau sudah kedaluwarsa.
+
+## 38. STRUKTUR SOURCE CODE
+
+Gunakan arsitektur modular:
+
+```text
+HadirYuk/
+├── public/
+│   ├── icons/
+│   ├── assets/
+│   └── manifest.webmanifest
+├── src/
+│   ├── components/
+│   ├── layouts/
+│   ├── pages/
+│   ├── features/
+│   │   ├── authentication/
+│   │   ├── dashboard/
+│   │   ├── scanner/
+│   │   ├── attendance/
+│   │   ├── students/
+│   │   ├── teachers/
+│   │   ├── employees/
+│   │   ├── guardians/
+│   │   ├── pickup/
+│   │   ├── parent-portal/
+│   │   ├── academic-years/
+│   │   ├── excel-import/
+│   │   ├── id-card/
+│   │   ├── notifications/
+│   │   ├── analytics/
+│   │   ├── reports/
+│   │   ├── devices/
+│   │   ├── security/
+│   │   ├── backup/
+│   │   └── settings/
+│   ├── services/
+│   ├── repositories/
+│   ├── hooks/
+│   ├── utils/
+│   ├── types/
+│   ├── config/
+│   └── styles/
+├── functions/
+│   └── src/
+│       ├── attendance/
+│       ├── pickup/
+│       ├── whatsapp/
+│       ├── webhooks/
+│       ├── security/
+│       └── scheduled/
+├── tests/
+├── docs/
+├── scripts/
+├── .github/workflows/
+├── firestore.rules
+├── firestore.indexes.json
+├── storage.rules
+├── firebase.json
+├── .env.example
+├── .gitignore
+├── vite.config.ts
+├── package.json
+├── CHANGELOG.md
+└── README.md
+```
+
+Jangan meletakkan seluruh aplikasi dalam satu file besar.
+
+Pisahkan UI, business logic, database access, security, dan konfigurasi.
+
+## 39. DEPLOYMENT GITHUB DAN FIREBASE
+
+Sediakan panduan langkah demi langkah:
+
+1. Membuat repository GitHub.
+2. Membuat Firebase Project.
+3. Mengaktifkan Authentication.
+4. Mengaktifkan Cloud Firestore.
+5. Mengaktifkan Storage.
+6. Mengonfigurasi Security Rules.
+7. Mengonfigurasi indexes.
+8. Membuat admin pertama.
+9. Mengaktifkan App Check.
+10. Mengonfigurasi Cloud Functions.
+11. Mengonfigurasi Secret Manager.
+12. Mengaktifkan Firebase Hosting.
+13. Mengonfigurasi GitHub Actions.
+14. Mengatur deployment otomatis.
+15. Mengintegrasikan WhatsApp.
+16. Menguji QR Scanner.
+17. Menguji import Excel.
+18. Menguji pencetakan kartu.
+19. Menguji keamanan.
+20. Melakukan deployment production.
+
+Pisahkan environment development, staging, dan production.
+
+Sediakan data dummy khusus pengujian.
+
+Jangan menyimpan informasi siswa asli, password, service account key, atau token rahasia dalam repository.
+
+## 40. QUALITY ASSURANCE
+
+Lakukan pengujian:
+
+- Unit testing.
+- Integration testing.
+- End-to-end testing.
+- Security Rules testing.
+- Performance testing.
+- Load testing.
+- Cross-browser testing.
+- Mobile responsiveness.
+- Pengujian perangkat nyata.
+
+Skenario wajib:
+
+- QR siswa valid.
+- QR guru valid.
+- QR tidak dikenal.
+- Kartu hilang.
+- QR diblokir.
+- Scan berulang.
+- Scan bersamaan pada dua perangkat.
+- Scan kamera HP.
+- Scan webcam.
+- Scan USB.
+- Scan Bluetooth.
+- Internet terputus.
+- Sinkronisasi offline.
+- Konflik data.
+- Import XLS.
+- Import XLSX.
+- Import duplikat.
+- Pergantian tahun ajaran.
+- Kenaikan kelas.
+- Kelulusan.
+- WhatsApp gagal.
+- Webhook ganda.
+- Penjemput berwenang.
+- Penjemput tidak berwenang.
+- Kode penjemputan kedaluwarsa.
+- Hak akses orang tua.
+- Isolasi antar sekolah.
+- Cetak sembilan kartu A4.
+- Update aplikasi.
+- Backup dan restore.
+
+Uji beban dengan target desain minimal 5.000 profil aktif dan beberapa perangkat scanner bersamaan.
+
+Laporkan hasil pengujian aktual beserta keterbatasannya.
+
+Jangan mengklaim aplikasi bebas bug atau telah lulus pengujian perangkat apabila belum dilakukan.
+
+## 41. ROADMAP IMPLEMENTASI
+
+### Fase 1 — Core Foundation
+
+- Branding HadirYuk.
+- Arsitektur project.
+- Firebase.
+- Authentication.
+- Hak akses.
+- Security Rules.
+- Profil sekolah.
+- Dashboard.
+- Data siswa dan guru.
+- Data kelas.
+
+### Fase 2 — Smart Attendance
+
+- Permanent QR Identity.
+- Smart QR Scanner.
+- Kiosk Mode.
+- Smart Voice.
+- Absensi masuk dan pulang.
+- Anti Double Scan.
+- Offline Attendance.
+- Device Management.
+
+### Fase 3 — School Administration
+
+- Import XLS/XLSX.
+- Export Excel.
+- ID Card Designer.
+- Smart Print A4.
+- Laporan.
+- Absensi manual.
+- Tahun ajaran.
+- Kenaikan kelas.
+- Lost Card Protection.
+
+### Fase 4 — Smart Communication
+
+- WhatsApp Cloud API.
+- Message queue.
+- Webhook.
+- Notifikasi.
+- Pengelolaan template.
+- Monitoring pengiriman.
+
+### Fase 5 — Student Safety
+
+- Smart Pickup.
+- Parent Portal.
+- Digital Permission.
+- Manajemen penjemput.
+- Notifikasi penjemputan.
+
+### Fase 6 — Production Ready
+
+- Smart Analytics.
+- System Health Monitoring.
+- Security Center.
+- Backup dan Restore.
+- PWA.
+- Auto Update.
+- Performance optimization.
+- Deployment production.
+- Dokumentasi.
+- Pengujian akhir.
+
+## 42. OUTPUT AKHIR YANG WAJIB DIHASILKAN
+
+- Source code HadirYuk lengkap.
+- File ZIP project.
+- Website yang dapat dijalankan.
+- Logo aplikasi.
+- Favicon.
+- Ikon PWA.
+- Database schema.
+- Firebase Security Rules.
+- Firebase Storage Rules.
+- Firestore indexes.
+- Cloud Functions.
+- GitHub Actions workflow.
+- Template Excel siswa.
+- Template Excel guru.
+- Template Excel kelas.
+- Template ID Card.
+- Contoh PDF ID Card A4.
+- Data dummy.
+- Dokumentasi instalasi.
+- Panduan administrator.
+- Panduan guru.
+- Panduan operator scanner.
+- Panduan orang tua.
+- Panduan konfigurasi WhatsApp.
+- Panduan deployment.
+- Panduan backup dan restore.
+- Dokumentasi API.
+- Dokumentasi pengujian.
+- Changelog.
+
+## 43. ATURAN WAJIB PENGEMBANGAN BERKELANJUTAN
+
+- Jangan menghapus fitur yang telah berfungsi.
+- Jangan mengubah fitur yang tidak diminta tanpa alasan teknis yang terdokumentasi.
+- Jangan menghapus data lama ketika melakukan update.
+- Jangan merusak kompatibilitas QR Code yang masih aktif.
+- Jangan melakukan perubahan database tanpa migration strategy.
+- Jangan membuat tombol yang tidak berfungsi.
+- Jangan menggunakan data dummy sebagai pengganti database production.
+- Jangan mengorbankan keamanan demi biaya murah.
+- Jangan menghambat proses scan karena WhatsApp gagal.
+- Jangan menggunakan WhatsApp API tidak resmi.
+- Jangan menganggap QR Code sebagai bukti identitas yang tidak dapat dipalsukan.
+- Jangan menyatakan absensi offline sudah tersimpan di server.
+- Jangan menyatakan anak sudah aman tiba di rumah hanya berdasarkan absensi pulang.
+- Jangan mengekspos data pribadi anak.
+- Jangan melakukan deployment production sebelum pengujian keamanan dasar selesai.
+
+Setiap pembaruan harus memiliki:
+
+- Nomor versi.
+- Tanggal update.
+- Daftar perubahan.
+- Daftar perbaikan.
+- Dampak terhadap database.
+- Hasil pengujian.
+- Mekanisme rollback.
+
+## 44. INSTRUKSI EKSEKUSI
+
+Mulai pengembangan HadirYuk dengan urutan:
+
+1. Analisis kebutuhan sistem.
+2. Buat arsitektur aplikasi.
+3. Buat database schema.
+4. Buat alur kerja pengguna.
+5. Buat design system.
+6. Buat struktur repository.
+7. Implementasikan fitur secara bertahap.
+8. Jalankan pengujian setiap fase.
+9. Perbaiki masalah yang ditemukan.
+10. Siapkan deployment production.
+
+Jangan berhenti pada penyampaian konsep, desain, atau potongan kode. Hasilkan file project yang dapat dijalankan.
+
+Apabila kredensial Firebase atau WhatsApp belum tersedia, gunakan konfigurasi placeholder yang aman, Firebase Emulator untuk pengujian jika sesuai, serta dokumentasi konfigurasi yang lengkap. Jangan mengklaim integrasi production sudah aktif.
+
+Prioritaskan kecepatan absensi, keamanan data anak, stabilitas, kemudahan penggunaan, efisiensi biaya, dan pemeliharaan jangka panjang.
+
+Hasil akhir harus menjadikan HadirYuk sebagai sistem absensi dan monitoring pendidikan profesional yang layak digunakan oleh PAUD, TK, SD, serta dapat dikembangkan untuk lembaga pendidikan lainnya.
