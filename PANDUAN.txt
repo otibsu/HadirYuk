@@ -1,0 +1,6 @@
+HadirYuk v0.4.1 - Login & Service Worker Fix
+Ganti 4 file di repo yang sama: src/main.tsx, src/data.ts, src/supabase.ts, public/sw.js.
+Commit ke main, lalu periksa deployment baru di Vercel. Jangan jalankan ulang SQL backend.
+Setelah Ready, tutup tab HadirYuk yang lain. Di Chrome DevTools > Application > Service Workers, klik Unregister untuk worker lama; di Cache Storage hapus hanya cache bernama hadiryuk-shell-0.4.0. Jangan clear site data atau IndexedDB agar antrean absensi tidak hilang. Buka ulang situs, tekan Ctrl+Shift+R. Login dengan akun Supabase Auth yang terkonfirmasi.
+Jika muncul pesan akun belum dipetakan, jalankan SQL Administrator untuk akun yang tepat (cek hy_users, hy_members, hy_schools). Jika error 400, buka Network > token?grant_type=password > Response; bagikan error_code dan message saja, bukan Payload, token, password, atau headers.
+Pengujian: sintaks TS/TSX, simulasi pembacaan profil dan caching lulus. Belum menjalankan typecheck penuh, build Vercel atau integrasi Supabase nyata. Versi backend tetap 0.4.0.

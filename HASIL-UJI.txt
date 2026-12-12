@@ -1,0 +1,11 @@
+PASS syntax src/main.tsx
+PASS syntax src/data.ts
+PASS syntax src/supabase.ts
+PASS first missing user emits snapshot
+PASS unchanged missing user does not emit repeatedly
+PASS missing user recovers after provisioning
+PASS query error reported
+PASS same data re-emits after error
+PASS service worker clones before response consumption
+PASS cache failure preserves network response
+PASS auth, cross-origin and authorized requests bypass cache
