@@ -7,7 +7,7 @@ type Snapshot<T=DocumentData>={id:string;data:()=>T|undefined;exists:()=>boolean
 type Result={docs:QueryDocumentSnapshot[];size:number;empty:boolean};
 type Filter={kind:'where';field:string;op:string;value:unknown}|{kind:'order';field:string;ascending:boolean}|{kind:'limit';n:number}|{kind:'after';offset:number};
 type Ref={table:string;school?:string;id?:string;single:boolean;filters:Filter[]};
-const tables:Record<string,string>={users:'hy_users',schools:'hy_schools',members:'hy_members',people:'hy_people',classes:'hy_classes',attendance:'hy_attendance',daily:'hy_daily',devices:'hy_devices',corrections:'hy_corrections',yearTransitions:'hy_year_transitions',portraits:'hy_portraits',notifications:'hy_notifications'};
+const tables:Record<string,string>={superadmins:'hy_superadmins',users:'hy_users',schools:'hy_schools',members:'hy_members',people:'hy_people',classes:'hy_classes',attendance:'hy_attendance',daily:'hy_daily',devices:'hy_devices',corrections:'hy_corrections',yearTransitions:'hy_year_transitions',portraits:'hy_portraits',notifications:'hy_notifications'};
 function ref(parts:string[],single:boolean):Ref{const [root,school,sub,id]=parts;const table=tables[sub||root];if(!table)throw Error('Tabel tidak dikenal');return {table,school:sub?school:undefined,id:single?(sub?id:school):undefined,single,filters:[]}}
 export const collection=(_db:typeof db,...p:string[])=>({...ref(p,false),single:false as const});
 export const doc=(_db:typeof db,...p:string[])=>({...ref(p,true),single:true as const});
