@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const main=read('src/main.tsx'),global=read('src/SuperAdmin.tsx'),scanner=read('src/Scanner.tsx'),css=read('src/workspace.css');
+test('quick links are filtered from authorized navigation, not a new permission grant',()=>{assert.match(main,/links=\{allowed\}/);assert.match(main,/links\.filter/);assert.match(main,/!globalSchoolId\|\|x\[0\]!=='scanner'/)});
+test('shared CSS loads after legacy styles and mobile document remains scrollable',()=>{assert.match(main,/import '\.\/styles\.css';import '\.\/workspace\.css'/);assert.match(css,/\.main,\.platform-main\{margin:0;width:100%/);assert.match(css,/\.form-grid\{grid-template-columns:minmax\(0,1fr\)/)});
+test('login password visibility is explicit and cannot submit form',()=>{assert.match(main,/type=\{showPassword\?'text':'password'\}/);assert.match(main,/type="button" className="secondary icon-button"/);});
+test('touch camera use does not force focus into scanner keyboard; explicit token entry remains',()=>{assert.match(scanner,/if\(window\.matchMedia\('\(pointer: fine\)'\)\.matches\)hid\.current\?\.focus/);assert.match(scanner,/ref=\{hid\}/);assert.match(scanner,/aria-pressed=\{mode==='in'\}/);});
+test('health accepts installed 0.4.7 backend and still requires ready',()=>{assert.match(global,/\['0\.4\.5','0\.4\.7'\]\.includes\(r\?\.version\)\|\|r\?\.ready!==true/);});
