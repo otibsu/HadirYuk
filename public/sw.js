@@ -1,6 +1,6 @@
-// HadirYuk 0.4.9. Build fills this manifest from actual Vite output.
+// HadirYuk 0.4.10. Build fills this manifest from actual Vite output.
 const BUILD = /* BUILD_MANIFEST */ null;
-const CACHE = 'hadiryuk-shell-0.4.9-' + (BUILD?.id || 'unbuilt');
+const CACHE = 'hadiryuk-shell-0.4.10-' + (BUILD?.id || 'unbuilt');
 const FILES = new Set(BUILD?.files || []);
 const PREFIX = 'hadiryuk-shell-';
 self.addEventListener('install', event => {

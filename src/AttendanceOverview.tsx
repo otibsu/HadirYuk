@@ -1,0 +1,34 @@
+import {useEffect,useMemo,useRef,useState,type ReactNode} from 'react';
+import {CalendarDays,ChevronLeft,ChevronRight,RefreshCw,ArrowDownToLine,ArrowUpFromLine,ShieldCheck} from 'lucide-react';
+import {collection,db,onSnapshot,query,where,limit} from './data';
+import {day,type School} from './types';
+import {count,dailyTotals,longDate,shortDate,shiftDate,weekDates,type DailyRow} from './attendance-overview.mjs';
+
+type RangeData={key:string;rows:Record<string,DailyRow>;error:string;updated:number};
+const nf=new Intl.NumberFormat('id-ID');
+export function AttendanceOverview({schoolId,school,quickActions}:{schoolId:string;school:School;quickActions:ReactNode}){
+ const lastToday=useRef(day());
+ const [today,setToday]=useState(day),[anchor,setAnchor]=useState(day),[chosenDate,setSelected]=useState(day),[revision,setRevision]=useState(0),[result,setResult]=useState<RangeData|null>(null);
+ useEffect(()=>{const tick=()=>{const next=day();setToday(old=>old===next?old:next)};const timer=window.setInterval(tick,30000);return()=>clearInterval(timer)},[]);
+ // A dashboard that was following today follows the WIB date rollover; history stays selected.
+ useEffect(()=>{const previous=lastToday.current;lastToday.current=today;setAnchor(old=>old===previous||old>today?today:old);setSelected(old=>old===previous||old>today?today:old)},[today]);
+ const dates=useMemo(()=>weekDates(anchor),[anchor]);
+ const selected=dates.includes(chosenDate)?chosenDate:anchor;
+ const key=JSON.stringify([schoolId,anchor,revision]);
+ useEffect(()=>onSnapshot(query(collection(db,'schools',schoolId,'daily'),where('id','>=',shiftDate(anchor,-6)),where('id','<=',anchor),limit(7)),s=>{const rows:Record<string,DailyRow>={};for(const item of s.docs)rows[item.id]=item.data();setResult({key,rows,error:'',updated:Date.now()})},e=>setResult({key,rows:{},error:e.message,updated:0})),[schoolId,anchor,key]);
+ const data=result?.key===key?result:null, ready=Boolean(data&&!data.error), row=ready?data?.rows[selected]:undefined;
+ const totals=dailyTotals(row),max=Math.max(1,...dates.flatMap(d=>{const t=dailyTotals(data?.rows[d]);return [t.in,t.out]}));
+ const value=(n:number)=>ready&&row?nf.format(n):'—';
+ function period(end:string){if(!/^\d{4}-\d{2}-\d{2}$/.test(end)||end>today||end<'2000-01-01')return;setAnchor(end);setSelected(end)}
+ const status=!data?'Memuat data…':data.error?'Data gagal dimuat':!row?'Belum ada ringkasan pada tanggal ini':'Data tercatat';
+ return <>
+  <div className="section-heading overview-heading"><div><span className="overview-kicker">OPERASIONAL SEKOLAH</span><h1>Ringkasan kehadiran</h1><p>{school.name} · Tahun ajaran {school.year}</p></div><button type="button" className="secondary" disabled={!data} onClick={()=>setRevision(x=>x+1)}><RefreshCw size={16}/> Muat ulang</button></div>
+  <section className="overview-period panel" aria-label="Periode dashboard"><div><span className="overview-kicker">Tanggal dipilih (WIB)</span><h2>{longDate(selected)}</h2><span className="overview-status" role="status">{status}</span></div><div className="period-actions"><button type="button" className="secondary icon-button" aria-label="Minggu sebelumnya" disabled={anchor<='2000-01-07'} onClick={()=>period(shiftDate(anchor,-7))}><ChevronLeft size={18}/></button><label className="period-input"><span>Hari terakhir periode</span><input aria-label="Hari terakhir periode" type="date" min="2000-01-01" max={today} value={anchor} onChange={e=>period(e.target.value)}/></label><button type="button" className="secondary icon-button" aria-label="Minggu berikutnya" disabled={anchor>=today} onClick={()=>period([shiftDate(anchor,7),today].sort()[0])}><ChevronRight size={18}/></button><button type="button" className="secondary" onClick={()=>period(today)}>Hari ini</button></div></section>
+  {data?.error&&<div className="error" role="alert">Ringkasan tidak dapat dibaca: {data.error}. Gunakan Muat ulang untuk mencoba kembali.</div>}
+  <div className="overview-metrics">{[['Siswa masuk',totals.students,'Catatan siswa'],['Guru & karyawan masuk',totals.staff,'Catatan pegawai'],['Terlambat',totals.late,'Keterlambatan tercatat'],['Absen pulang',totals.out,'Bukan konfirmasi penjemputan']].map(([label,n,note])=><article className="overview-metric" key={label}><span>{label}</span><strong>{value(Number(n))}</strong><small>{note}</small></article>)}</div>
+  <div className="overview-columns"><section className="panel trend-panel"><div className="panel-head"><div><h2>Tren tujuh hari</h2><p>{shortDate(dates[0])} – {shortDate(anchor)} · Pilih hari untuk melihat ringkasannya.</p></div></div><div className="trend-legend"><span><i className="trend-in"/> Masuk</span><span><i className="trend-out"/> Pulang</span></div><div className="trend-chart" aria-label="Grafik interaktif kehadiran tujuh hari">{dates.map(d=>{const r=ready?data?.rows[d]:undefined,t=dailyTotals(r);return <button type="button" key={d} className={'trend-day'+(selected===d?' chosen':'')} aria-pressed={selected===d} aria-label={`${longDate(d)}: ${r?`${t.in} masuk, ${t.out} pulang`:'data belum tersedia'}`} onClick={()=>setSelected(d)}><span className="trend-count">{r?nf.format(t.in):'—'}</span><span className="trend-bars" aria-hidden="true">{r?<><i className="trend-in" style={{height:`${t.in/max*100}%`}}/><i className="trend-out" style={{height:`${t.out/max*100}%`}}/></>:<i className="trend-missing"/>}</span><span className="trend-label">{shortDate(d)}</span></button>})}</div><div className="trend-detail" aria-live="polite"><strong>{longDate(selected)}</strong><span><ArrowDownToLine size={15}/> Masuk: {value(totals.in)}</span><span><ArrowUpFromLine size={15}/> Pulang: {value(totals.out)}</span></div><p className="muted overview-note">Hari tanpa ringkasan ditandai “—”, bukan nol. Grafik bukan persentase kehadiran dan tidak menunjukkan lokasi siswa.</p></section>
+  <section className="panel overview-side"><h2>Status administratif</h2><p>{shortDate(selected)}</p><div className="overview-status-list">{[['Izin','izin'],['Sakit','sakit'],['Alpa','alpa'],['Dispensasi','dispensasi']].map(([label,k])=><div key={k}><span>{label}</span><strong>{value(count(row,k))}</strong></div>)}</div><p className="muted overview-note">Alpa berasal dari catatan yang ditetapkan admin, bukan siswa yang belum scan.</p></section></div>
+  <section className="panel quick-panel"><div className="panel-head"><div><h2>Akses cepat</h2><p>Menu sesuai hak akses Anda.</p></div></div><div className="quick-grid">{quickActions}</div></section>
+  <div className="overview-footnote"><ShieldCheck size={17}/><span>Periksa identitas pemegang kartu. Absensi pulang bukan bukti penjemputan.</span>{ready&&data&&<small>Data diterima {new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'}).format(data.updated)} WIB</small>}</div>
+ </>;
+}
