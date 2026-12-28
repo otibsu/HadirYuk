@@ -1,4 +1,35 @@
+# 0.5.0 — Pusat akun, pemulihan password & performa
+
+- Halaman Akun saya untuk semua role; nama profil, email dan hak akses yang jelas.
+- Pemulihan kata sandi OTP email secara opsional dengan sesi Auth terisolasi, verifikasi identitas, aturan password dan MFA bila akun memiliki faktor TOTP terverifikasi.
+- Penyuntingan langsung akses anggota dengan target dikunci pada UI serta konfirmasi penonaktifan.
+- Modul scanner dan administrasi dimuat sesuai kebutuhan; fallback pemuatan modul yang jelas.
+- Tampilan responsif, form yang mudah diakses, versi PWA 0.5.0.
+- Tidak ada migrasi SQL atau redeploy Edge Function baru; pemulihan password memerlukan setup template/SMTP dan feature flag Vercel.
+
+# 0.4.9 — Reliability & Interaction
+
+- Pemeriksaan backend read-only dari formulir akun dan sebelum submit; indikator password dan fokus pesan error.
+- Pemberitahuan offline dan update untuk seluruh role; konfirmasi sebelum reload.
+- Manifest shell PWA dibuat dari aset hasil build; cache dibatasi pada aset statis; antrean lokal tetap.
+- Tidak ada migrasi SQL atau perubahan Edge Function.
+
+# 0.4.8 — Unified Workspace UI
+
+- Shared responsive design, role-aware quick navigation, login password visibility and scanner feedback.
+- Backend health accepts v0.4.7; no SQL or Edge Function changes.
+- Versioned cache 0.4.8.
+
 # Changelog
+## 0.4.7 — Backend transport patch
+- Edge Function user-admin: perluas daftar header CORS, respons OPTIONS 200 dan header versi diagnostik. Autentikasi, MFA, rate limit dan RPC tetap.
+- Tidak ada migrasi SQL atau perubahan frontend. Versi frontend tetap 0.4.6.
+
+## 0.4.6 — 2026-12-12
+- Pembuatan akun: tombol lanjut aktif tanpa MFA, arahkan ke verifikasi di halaman yang sama, lalu konfirmasi simpan secara eksplisit.
+- Periksa kembali AAL2 sebelum memanggil backend, pertahankan semua pemeriksaan server v0.4.5.
+- Perbaiki tinggi dropdown, pesan validasi kata sandi, dan cache versi. Tidak ada migrasi SQL atau Edge Function baru.
+
 ## 0.4.0 — 2026-12-12
 - Backend runtime berpindah dari Firebase ke Supabase PostgreSQL, Auth, RLS, Realtime, RPC.
 - SQL migration, admin provisioning, legacy core importer, optional WhatsApp Edge Function, Netlify config dan GitHub CI.
@@ -28,3 +59,9 @@
 - Edge Function modern default API key dictionaries and diagnostic codes; no relaxation of MFA or server authorization.
 - Additive diagnostic migration. No destructive data changes. Cache version 0.4.5.
 - 50 local unit/contract tests, 16 representative Chromium layouts; live deployment not verified.
+
+## 0.4.10 — Operational Dashboard
+- School dashboard: seven-day attendance trend, WIB date selection, explicit missing-data state, read-only school-scoped query and quick links limited by existing role access.
+- Super Admin: page-scoped user search, role/status filters, reset, clearer listing state.
+- Shared layout refinements; PWA shell version bump, existing activation flow retained.
+- No SQL, Edge Function, or data migration. See docs/UPGRADE-0.4.10.md for validation and limitations.

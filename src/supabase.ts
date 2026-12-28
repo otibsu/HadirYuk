@@ -11,3 +11,13 @@ export async function signOut(_auth:typeof auth){const {error}=await auth.signOu
 export async function call<T=any>(name:string,data:Record<string,unknown>):Promise<T>{if(!configured)throw Error('Supabase belum dikonfigurasi');const {data:result,error,status}=await client.rpc('hy_action',{action:name,payload:data});if(error){const e=Object.assign(new Error(error.message),{code: status===401?'retry-auth':status===403||error.code==='42501'?'retry-permission':status===0||status===429||status>=500||error.code==='57014'||error.code==='40001'||error.code==='40P01'?'retry-network':'rejected'});throw e}return result as T}
 
 export const db=client;
+
+// Recovery sessions are intentionally isolated from the workspace and never persisted.
+// Feature is enabled after the owner has configured the recovery email template/SMTP.
+export const recoveryEnabled=configured&&env.VITE_HY_RECOVERY_ENABLED==='true';
+export function createRecoveryAuth(){
+ if(!recoveryEnabled)throw Error('Pemulihan email belum diaktifkan oleh administrator.');
+ return createClient(env.VITE_SUPABASE_URL,env.VITE_SUPABASE_PUBLISHABLE_KEY,{
+  auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'hy-recovery-'+crypto.randomUUID()}
+ }).auth;
+}
