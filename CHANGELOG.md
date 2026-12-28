@@ -1,3 +1,13 @@
+# 0.6.0 — Smart Attendance & Scanner Workspace
+
+- Stasiun scanner: perangkat aktif milik akun terdaftar dapat dipilih otomatis; input ID lama tetap tersedia tanpa migrasi.
+- Masuk/pulang eksplisit, kontrol kamera/USB terpisah, umpan balik hasil di area pemindaian, mode kiosk responsif, riwayat sesi opsional.
+- Ringkasan realtime/polling sekolah hari ini (masuk, pulang, terlambat) serta antrean lokal seluruh perangkat akun.
+- Antrean IndexedDB atomik, input cepat berurutan, batas per akun/sekolah, deduplikasi lokal dan replay event ID server; gagal permanen dipisahkan untuk koreksi, kegagalan jaringan menunggu retry.
+- Kamera QR resolusi moderat, penekanan pembacaan berulang untuk kartu yang tetap terlihat, cleanup kamera dan kontrol lampu jika didukung.
+- Migrasi read-only baru hanya untuk daftar perangkat; tidak mengganti RPC pencatatan lama atau memperlonggar hak akses. Tidak memerlukan SMTP atau Edge Function baru.
+- PWA v0.6.0.
+
 # 0.5.1 — School Branding & ID Card Studio
 
 - Logo dan tema sekolah; penyimpanan per sekolah dengan RPC admin, audit dan revisi konflik.
