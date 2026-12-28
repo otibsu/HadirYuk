@@ -1,0 +1,13 @@
+export type Group='student'|'teacher'|'employee';
+export type Rule={active:boolean;open:string;start:string;end:string;grace:number;strict:boolean};
+export type Config={enabled:boolean;weekly:Record<Group,Rule[]>;classes:{name:string;days:Rule[]}[];holidays:{date:string;label:string}[]};
+export type Resolved=Rule|{active:false;reason:string};
+export const weekdays:string[];
+export const groups:Group[];
+export function isDate(v:unknown):boolean;
+export function minutes(v:unknown):number;
+export function defaultSchedule(late?:string):Config;
+export function validateDays(days:Rule[]):string;
+export function validateSchedule(cfg:Config,classes:string[]):string;
+export function ruleFor(cfg:Config|null,kind:Group,className:string,date:string):Resolved|null;
+export function lateLimit(rule:Resolved|null):string;

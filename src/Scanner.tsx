@@ -8,6 +8,7 @@ import {doc,db,onSnapshot} from './data';
 import {dailyTotals,type DailyRow} from './attendance-overview.mjs';
 import {day,kinds,message,type ScanResult} from './types';
 import './scanner.css';
+import {ScannerSchedule} from './ScannerSchedule';
 
 type Mode='in'|'out';
 type Station={id:string;name:string};
@@ -200,6 +201,7 @@ export function Scanner({schoolId,uid}:{schoolId:string;uid:string}){
      <p className="muted">Waktu resmi dan status ditentukan server (WIB). Scan offline belum sah; scan lintas tanggal memerlukan koreksi admin.</p>
     </section>
     <section className="panel scanner-history"><div className="panel-head"><h2><CheckCircle2 size={18}/> Riwayat pemindaian</h2><button type="button" className="secondary small" aria-pressed={showHistory} onClick={()=>setShowHistory(x=>!x)}>{showHistory?'Sembunyikan':'Tampilkan'}</button></div>{!showHistory?<p className="muted">{receipts.length?receipts.length+' hasil terakhir pada sesi ini disembunyikan.':'Hasil setelah server mengonfirmasi akan tampil di sini.'}</p>:receipts.length?<ul>{receipts.map(r=><li key={r.id}><div className={r.result.duplicate?'receipt-icon duplicate':'receipt-icon'}>{r.result.duplicate?<AlertCircle size={17}/>:<CheckCircle2 size={17}/>}</div><div><strong>{r.result.name}</strong><small>{modeLabel(r.mode)} · {r.result.time} · {r.deviceId}</small></div><span className="pill">{r.result.duplicate?'Duplikat':r.result.replayed?'Ulangan':r.result.status}</span></li>)}</ul>:<p className="muted">Belum ada hasil pada sesi ini.</p>}</section>
+    <ScannerSchedule schoolId={schoolId}/>
    </aside>
   </div>
   {currentSummary?.error&&<p className="muted">Ringkasan sekolah belum dapat dimuat. Antrean scanner tetap terpisah.</p>}

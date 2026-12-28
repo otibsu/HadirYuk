@@ -1,3 +1,13 @@
+# 0.7.0 — Smart Schedule & Attendance Rules
+
+- Menu Jadwal & kalender: jadwal tujuh hari per siswa, guru, karyawan; jadwal khusus kelas; toleransi, pembatasan scan dan hari libur.
+- Aturan opt-in, efektif besok WIB; versi historis dipertahankan dan konflik perubahan ditolak.
+- RPC absensi lama tetap kompatibel dan memvalidasi aturan di server; status dan QR lama tidak diubah.
+- Menu Belum tercatat: daftar profil aktif hari ini yang belum punya catatan, mengikuti kalender/jadwal. Admin dapat mencatat izin, sakit, dispensasi, atau alpa secara eksplisit dengan alasan dan audit.
+- Kepala sekolah/operator melihat jadwal (read-only), admin dan Super Admin pada workspace sekolah dapat mengubah.
+- Satu SQL transaksi dengan pemeriksaan kompatibilitas fungsi hy_action. Tanpa SQL, fitur absensi lama tetap berjalan. Tidak perlu SMTP atau Edge Function baru.
+- PWA v0.7.0.
+
 # 0.6.0 — Smart Attendance & Scanner Workspace
 
 - Stasiun scanner: perangkat aktif milik akun terdaftar dapat dipilih otomatis; input ID lama tetap tersedia tanpa migrasi.
