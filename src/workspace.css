@@ -80,3 +80,68 @@ body{background:var(--hy-bg);overflow-wrap:break-word}#root{width:100%;min-width
 .platform-nav .platform-menu-list{display:flex;flex-direction:column;gap:3px;flex:1 1 auto;min-height:90px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}
 .platform-menu-list .platform-link{width:100%;flex:none}
 @media(max-height:530px){.sidebar .nav-scroll,.platform-nav .platform-menu-list{flex:0 0 auto;min-height:0;overflow:visible}.sidebar,.platform-nav{overflow-y:auto}}
+
+/* 0.5.1 — school identity and print studio */
+.school-brand-chip{border-left-width:3px}
+.school-brand-logo{width:38px;height:38px;object-fit:contain;flex:none;padding:3px;background:white;border:1px solid var(--hy-line);border-radius:5px}
+.card-studio{display:grid;gap:16px}
+.card-studio-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.card-studio-heading-name{display:flex;align-items:center;gap:12px;flex:1 1 220px;min-width:0}
+.studio-icon{width:42px;height:42px;border-radius:6px;background:#edf3fa;color:#184c92;display:grid;place-items:center;flex:none}
+.card-studio-heading h2{margin:0;font-size:17px}
+.card-studio-heading p{margin:3px 0 0;font-size:12px;line-height:1.45}
+.card-studio-heading>button{flex:none}
+.card-studio-body{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);gap:18px;border-top:1px solid var(--hy-line);padding-top:16px;align-items:start}
+.card-studio-body>.studio-wide{grid-column:1/-1;margin:0}
+.studio-controls,.studio-preview-column{min-width:0;display:grid;gap:14px}
+.studio-group{display:grid;gap:10px;border:1px solid var(--hy-line);padding:14px;border-radius:6px;background:#fff;min-width:0}
+.studio-group h3{font-size:14px;margin:0;color:var(--hy-ink);font-weight:650}
+.studio-logo-row{display:flex;gap:12px;align-items:center;min-width:0}
+.studio-logo{width:74px;height:74px;border:1px solid #cdd6e2;background:#f6f8fa;border-radius:5px;display:grid;place-items:center;color:#64758b;flex:none}
+.studio-logo img{display:block;width:100%;height:100%;object-fit:contain;padding:6px}
+.studio-logo-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.studio-logo-actions small{flex-basis:100%;font-size:11px;line-height:1.5}
+.studio-upload{min-height:42px;margin:0;font-size:13px;padding:9px 12px;background:white}
+.studio-themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.studio-theme,.studio-theme:hover{display:grid;justify-items:center;gap:8px;color:#35465b;background:#fff;border:1px solid var(--hy-line);padding:10px 5px;font-size:12px;min-width:0}
+.studio-theme.selected{background:#eff4fa;border-color:#789ac4;box-shadow:inset 0 0 0 1px #789ac4;color:#184c92}
+.studio-theme-swatch{display:grid;gap:4px;grid-template-rows:14px 1fr 1fr;width:34px;height:52px;padding:0 3px 6px;border-radius:3px;border:1px solid #aeb9c7;overflow:hidden;align-content:start}
+.studio-theme-swatch i{margin:0 -3px}.studio-theme-swatch b{width:70%;height:3px;background:#a4b1c1;justify-self:center}.studio-theme-swatch b:last-child{height:13px;width:13px;background:#fff;border:1px solid #8e9dad}
+.studio-colors{display:grid;gap:8px;min-width:0}.studio-field-label{font-weight:600;font-size:12px;color:#43536a}
+.studio-swatches{display:flex;flex-wrap:wrap;gap:8px}
+.studio-color,.studio-color:hover{min-width:38px;width:38px;min-height:38px;padding:0;border:2px solid #fff;border-radius:5px;box-shadow:0 0 0 1px #c8d4e2;background-clip:padding-box}
+.studio-color.selected{box-shadow:0 0 0 2px #184c92}
+.studio-custom-color{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;font-size:12px}
+.studio-custom-color input[type=color]{width:52px;min-height:40px;padding:4px;border:1px solid var(--hy-line);border-radius:5px;flex:none}
+.studio-custom-color code{font-size:12px;color:#526173}
+.studio-switches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.studio-switches label{margin:0;min-height:38px}
+.studio-group .form-grid{gap:8px;align-items:start}
+.studio-group .form-grid label{margin:0}
+.studio-actions{display:flex;flex-wrap:wrap;gap:8px}
+.studio-actions button{flex:1 1 130px;min-height:42px;white-space:normal}
+.studio-note{font-size:12px;color:var(--hy-muted);line-height:1.5;margin:0;display:flex;gap:7px;align-items:flex-start}
+.studio-note svg{flex:none;margin-top:2px}
+.studio-preview-column{background:#f4f6f8;border:1px solid var(--hy-line);border-radius:6px;padding:14px;gap:12px}
+.studio-preview-column>label{margin:0;min-width:0}
+.studio-preview-column select{min-width:0;width:100%}
+.studio-preview-stage{display:grid;place-items:center;min-width:0;background:#e9edf2;border-radius:5px;padding:14px;overflow:hidden}
+.studio-preview-card,.studio-preview-placeholder{width:min(100%,244px);aspect-ratio:640/1015;display:block;background:#fff;border:1px solid #c3cfdb;box-shadow:0 4px 14px #1d29371a;object-fit:contain}
+.studio-preview-placeholder{display:grid;place-items:center;text-align:center;padding:12px;color:var(--hy-muted);font-size:12px}
+.studio-dimensions{text-align:center;font-size:12px;color:#526173;font-variant-numeric:tabular-nums}
+.studio-sheet-info{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--hy-line)}
+.studio-sheet{width:60px;aspect-ratio:210/297;background:#fff;border:1px solid #cbd5e1;padding:5px;display:grid;grid-template-rows:repeat(3,1fr);gap:2px;flex:none}
+.studio-sheet i{background:#e8eff9;border:1px solid #9ab2d1;border-radius:1px}
+.studio-sheet-info>div:last-child{display:grid;gap:4px;min-width:0}.studio-sheet-info small{font-size:11px;line-height:1.45}
+@media(min-width:901px) and (max-width:1160px){.card-studio-body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.card-studio-body{grid-template-columns:minmax(0,1fr);gap:12px}.studio-preview-column{grid-row:auto;padding:12px}.studio-group{padding:12px}.studio-preview-stage{padding:12px}.studio-color,.studio-color:hover{width:40px;min-width:40px;min-height:44px}.studio-upload{min-height:44px}.studio-actions button{min-height:44px}.studio-switches{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){.card-studio-heading>button{width:100%}.studio-logo-row{align-items:flex-start}.studio-logo{width:62px;height:62px}.studio-preview-stage{padding:8px}.studio-themes{gap:5px}.studio-theme{font-size:11px;padding:8px 4px}}
+.studio-mobile-tabs,.studio-preview-shortcut{display:none}
+#card-studio-controls{scroll-margin-top:80px}
+@media(max-width:760px){
+ .studio-mobile-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--hy-line);background:#f2f5f8;border-radius:6px}
+ .studio-mobile-tabs button{min-height:44px;background:transparent;color:#43536a;border-radius:4px;padding:8px}
+ .studio-mobile-tabs button.selected{background:#184c92;color:#fff}
+ .studio-controls:not(.studio-mobile-active),.studio-preview-column:not(.studio-mobile-active){display:none}
+ .studio-preview-shortcut{display:inline-flex;width:100%}
+}

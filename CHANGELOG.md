@@ -1,3 +1,12 @@
+# 0.5.1 — School Branding & ID Card Studio
+
+- Logo dan tema sekolah; penyimpanan per sekolah dengan RPC admin, audit dan revisi konflik.
+- Studio kartu Modern, Ceria, Formal; palet warna kustom, foto/kelas, tiga tipe kartu.
+- Pratinjau contoh tanpa QR aktif atau profil terpilih; renderer yang sama untuk PDF.
+- Cetak CR80 portrait A4 6/9 kartu, garis potong, QR valid yang sudah ada tidak berubah; profil nonaktif dilewati.
+- Tab Pengaturan/Pratinjau pada HP, panel berdampingan pada desktop, logo sekolah di sidebar.
+- Satu SQL aditif opsional untuk menyimpan desain lintas perangkat; tanpa perubahan kredensial, SMTP, Edge Function dan data lama. Mode sementara tetap bisa mencetak tanpa migrasi.
+
 # 0.5.0 — Pusat akun, pemulihan password & performa
 
 - Halaman Akun saya untuk semua role; nama profil, email dan hak akses yang jelas.

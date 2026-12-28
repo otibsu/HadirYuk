@@ -1,0 +1,16 @@
+export const cardStyles:Record<'modern'|'ceria'|'formal',{name:string;accent:string;paper:string}>;
+export type CardOptions={style:'modern'|'ceria'|'formal';accent:string;logo:string|null;columns:2|3;gap:number;showPhoto:boolean;showClass:boolean};
+export const CARD_WIDTH:number;
+export const CARD_HEIGHT:number;
+export const PIXEL_WIDTH:number;
+export const PIXEL_HEIGHT:number;
+export const MAX_LOGO_LENGTH:number;
+export function validAccent(value:unknown):value is string;
+export function validLogo(value:unknown):value is string;
+export function normalizeDesign(value:unknown):CardOptions;
+export function designEqual(a:unknown,b:unknown):boolean;
+export function logoSrc(value:unknown):string|undefined;
+export function cardTitle(kind:string):string;
+export function contrastText(color:string):string;
+export function cardPositions(options:unknown,count:number):{page:number;x:number;y:number;w:number;h:number}[];
+export function printable(person:unknown):boolean;
