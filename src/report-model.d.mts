@@ -1,0 +1,11 @@
+export type Filter={from:string;to:string;kind:string;classFilter:string|null;search:string};
+export type Counts={total:number;present:number;late:number;out:number;izin:number;sakit:number;alpa:number;dispensasi:number};
+export type Daily=Counts&{date:string};
+export type ClassRow=Counts&{kind:string;className:string;year:string};
+export type PersonRow=ClassRow&{personId:string;name:string;code:string};
+export type Analytics={from:string;to:string;generatedAt:string;totals:Counts;daily:Daily[];classes:ClassRow[];classCount:number;people:PersonRow[];peopleCount:number;lateTop:PersonRow[];alpaTop:PersonRow[];classOptions:string[]};
+export type DetailRow={id:string;name:string;code:string;kind:string;className:string;year:string;date:string;inTime:string|null;outTime:string|null;status:string};
+export type Details={total:number;generatedAt:string;rows:DetailRow[]};
+export const PAGE_SIZE:number;export const EXPORT_LIMIT:number;export const PDF_DETAILS_LIMIT:number;export const fields:(keyof Counts)[];export const countLabels:string[];
+export function dateValid(v:unknown):boolean;export function shiftDate(v:string,n:number):string;export function daysBetween(from:string,to:string):number;export function validRange(from:string,to:string,today:string):boolean;export function presetRange(today:string,preset:string):{from:string;to:string};export function dateList(from:string,to:string):string[];
+export function rate(count:number,total:number):number|null;export const nf:Intl.NumberFormat;export function pct(r:number|null):string;export function shortDate(d:string):string;export function fullDate(d:string):string;export function timestamp(v:string):string;export function kindName(k:string):string;export function className(v:string|null|undefined):string;export function metricValues(r:Counts):number[];export function filterText(f:Filter):string;export function chartSeries(data:Analytics):{date:string;row:Daily|null}[];export function validatedAnalytics(data:unknown,filter:Filter):Analytics;export function validatedDetails(data:unknown,exporting?:boolean):Details;export function fileBase(filter:Filter):string;

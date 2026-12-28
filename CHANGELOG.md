@@ -1,3 +1,12 @@
+# 0.8.0 — Smart Analytics & Reporting
+
+- Menu Rekap kehadiran: tren harian, komposisi status, pemantauan keterlambatan/Alpa, rekap per kelas dan profil, catatan rinci.
+- Filter periode maksimal 93 hari, jenis, kelas/jabatan dan nama/ID. Agregasi lengkap di server; catatan detail dipaginasi 100 baris.
+- Unduhan XLSX multi-sheet dan PDF A4 landscape, dengan periode, filter, waktu data dan catatan kerahasiaan. Ekspor detail dibatasi 5.000 (Excel) dan 300 (PDF).
+- Hari tanpa catatan tidak disamakan dengan Alpa; persentase hanya terhadap catatan status yang tercatat.
+- RPC khusus admin/kepala sekolah dan Super Admin pada workspace sekolah, read-only. Rekap dasar masih tersedia jika migrasi belum diterapkan.
+- PWA v0.8.0; tidak perlu SMTP, Edge Function, atau konfigurasi environment baru.
+
 # 0.7.0 — Smart Schedule & Attendance Rules
 
 - Menu Jadwal & kalender: jadwal tujuh hari per siswa, guru, karyawan; jadwal khusus kelas; toleransi, pembatasan scan dan hari libur.
