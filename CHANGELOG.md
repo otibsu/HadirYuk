@@ -1,3 +1,12 @@
+# 0.8.1 — Stability & Deployment Recovery
+
+- Preflight build memeriksa kelengkapan path frontend, case filename, versi lockfile, dan konfigurasi publik Supabase.
+- Halaman awal tetap menampilkan pesan pemulihan apabila aset JavaScript gagal dimuat; error boundary root dan batas tunggu autentikasi tersedia.
+- Validasi konfigurasi tanpa menampilkan nilai key; memblokir key rahasia yang terdeteksi pada build. Storage sesi yang diblokir memakai sesi sementara.
+- Service worker memulihkan aset hash lama dari satu shell sebelumnya, menolak HTML sebagai aset JavaScript/CSS, dan mempertahankan antrean absensi. Header HTML dan service worker mencegah HTTP cache lama.
+- Build Vercel dan GitHub Actions memakai Node 24, npm ci, dan lockfile yang sama. Tidak ada perubahan SQL, RLS, QR, atau fungsi backend.
+- PWA v0.8.1.
+
 # 0.8.0 — Smart Analytics & Reporting
 
 - Menu Rekap kehadiran: tren harian, komposisi status, pemantauan keterlambatan/Alpa, rekap per kelas dan profil, catatan rinci.

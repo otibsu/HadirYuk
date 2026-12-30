@@ -1,8 +1,17 @@
 import {createClient} from '@supabase/supabase-js';
-const env=import.meta.env;
-export const configured=Boolean(env.VITE_SUPABASE_URL&&env.VITE_SUPABASE_PUBLISHABLE_KEY);
+import {readStartupConfig,sessionStorageOrNull} from './startup-policy.mjs';
+const config=readStartupConfig(import.meta.env.VITE_SUPABASE_URL,import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY);
+const storage=sessionStorageOrNull(typeof window!=='undefined'?window:undefined);
+const placeholder=()=>createClient('https://example.supabase.co','not-configured',{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+function initialize(){
+ if(!config.ok)return {client:placeholder(),ready:false,message:config.message};
+ try{return {client:createClient(config.url,config.key,{auth:{persistSession:Boolean(storage),storage:storage||undefined,autoRefreshToken:true,detectSessionInUrl:false}}),ready:true,message:''}}
+ catch{return {client:placeholder(),ready:false,message:'Inisialisasi Supabase gagal. Periksa URL, key publik dan konfigurasi deployment.'}}
+}
+const startup=initialize();
+export const configured=startup.ready,configurationMessage=startup.message,sessionPersistenceAvailable=Boolean(storage);
 export const emulator=false;
-export const client=createClient(env.VITE_SUPABASE_URL||'https://example.supabase.co',env.VITE_SUPABASE_PUBLISHABLE_KEY||'not-configured',{auth:{persistSession:true,storage:typeof window!=='undefined'?window.sessionStorage:undefined,autoRefreshToken:true,detectSessionInUrl:false}});
+export const client=startup.client;
 export const auth=client.auth;
 export type User={uid:string;email?:string};
 export function onAuthStateChanged(_auth:typeof auth,fn:(u:User|null)=>void){let active=true;let pending:ReturnType<typeof setTimeout>|undefined;const {data}=auth.onAuthStateChange((_event,session)=>{if(pending!==undefined)clearTimeout(pending);pending=setTimeout(()=>{if(active)fn(session?{uid:session.user.id,email:session.user.email}:null)},0)});return()=>{active=false;if(pending!==undefined)clearTimeout(pending);data.subscription.unsubscribe()}}
@@ -21,10 +30,10 @@ export const db=client;
 
 // Recovery sessions are intentionally isolated from the workspace and never persisted.
 // Feature is enabled after the owner has configured the recovery email template/SMTP.
-export const recoveryEnabled=configured&&env.VITE_HY_RECOVERY_ENABLED==='true';
+export const recoveryEnabled=configured&&import.meta.env.VITE_HY_RECOVERY_ENABLED==='true';
 export function createRecoveryAuth(){
- if(!recoveryEnabled)throw Error('Pemulihan email belum diaktifkan oleh administrator.');
- return createClient(env.VITE_SUPABASE_URL,env.VITE_SUPABASE_PUBLISHABLE_KEY,{
+ if(!recoveryEnabled||!config.ok)throw Error('Pemulihan email belum diaktifkan oleh administrator.');
+ return createClient(config.url,config.key,{
   auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'hy-recovery-'+crypto.randomUUID()}
  }).auth;
 }

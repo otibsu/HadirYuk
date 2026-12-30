@@ -1,6 +1,6 @@
-// HadirYuk 0.8.0. Build fills this manifest from actual Vite output.
+// HadirYuk 0.8.1. Build fills this manifest from actual Vite output.
 const BUILD = /* BUILD_MANIFEST */ null;
-const CACHE = 'hadiryuk-shell-0.8.0-' + (BUILD?.id || 'unbuilt');
+const CACHE = 'hadiryuk-shell-0.8.1-' + (BUILD?.id || 'unbuilt');
 const FILES = new Set(BUILD?.files || []);
 const PREFIX = 'hadiryuk-shell-';
 self.addEventListener('install', event => {
@@ -31,28 +31,41 @@ self.addEventListener('activate', event => {
     await self.clients.claim();
   })());
 });
+async function cachedIndex() {
+  try { return await (await caches.open(CACHE)).match('/index.html'); }
+  catch { return undefined; }
+}
 async function navigation(request) {
-  try { return await fetch(request); }
-  catch {
-    const cache = await caches.open(CACHE);
-    return (await cache.match('/index.html')) || new Response('HadirYuk belum tersedia offline. Hubungkan internet.', {status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
+  try {
+    const response=await fetch(request,{cache:'no-store'});
+    // A transient hosting 5xx may reuse the last verified static shell.
+    // Never replace auth/permission/not-found responses with cached HTML.
+    return response.status>=500 ? ((await cachedIndex()) || response) : response;
+  } catch {
+    return (await cachedIndex()) || new Response('HadirYuk belum tersedia offline. Hubungkan internet.', {status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
   }
 }
+function usableAsset(response,path){
+  return response?.ok&&!response.redirected&&(!path.startsWith('/assets/')||!(response.headers.get('content-type')||'').toLowerCase().includes('text/html'));
+}
 async function asset(request, path) {
-  const cache = await caches.open(CACHE);
-  const cached = await cache.match(path);
-  if (cached) return cached;
-  try { return await fetch(request); }
-  catch (error) {
-    // Hashed assets from an older open tab can be recovered from its previous shell.
-    if (path.startsWith('/assets/')) {
-      for (const key of (await caches.keys()).filter(k=>k.startsWith(PREFIX)&&k!==CACHE).reverse()) {
-        const previous = await (await caches.open(key)).match(path);
-        if (previous) return previous;
+  try {
+    const cached=await (await caches.open(CACHE)).match(path);
+    if(usableAsset(cached,path))return cached;
+    // Exact hashed file only: old tabs may request chunks removed by a new deploy.
+    // Resolve the preserved shell before the network returns 404 or a HTML fallback.
+    if(path.startsWith('/assets/')){
+      for(const key of (await caches.keys()).filter(k=>k.startsWith(PREFIX)&&k!==CACHE).reverse()){
+        const previous=await (await caches.open(key)).match(path);
+        if(usableAsset(previous,path))return previous;
       }
     }
-    throw error;
+  }catch {/* Cache errors must not stop the network fallback. */}
+  const response=await fetch(request);
+  if(path.startsWith('/assets/')&&response.ok&&!usableAsset(response,path)){
+    return new Response('Aset aplikasi tidak tersedia. Muat ulang HadirYuk.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
   }
+  return response;
 }
 self.addEventListener('fetch', event => {
   const request = event.request;
