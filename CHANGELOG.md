@@ -1,3 +1,11 @@
+# 0.8.2 — GitHub Pages Compatibility
+
+- Workflow GitHub Actions resmi: compile TypeScript/Vite, uji, upload dist dan deploy Pages.
+- Base path otomatis sesuai repository; logo, manifest, aset lazy-loaded, reload dan scope service worker mengikuti path.
+- Cache PWA terisolasi per scope; antrean absensi lokal tidak dihapus.
+- Build Pages memerlukan konfigurasi publik Supabase; SMTP tetap opsional. Tidak ada perubahan SQL/Edge Function.
+- Vercel tetap menggunakan base root secara default.
+
 # 0.8.1 — Stability & Deployment Recovery
 
 - Preflight build memeriksa kelengkapan path frontend, case filename, versi lockfile, dan konfigurasi publik Supabase.

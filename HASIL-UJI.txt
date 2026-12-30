@@ -1,11 +1,16 @@
-PASS syntax src/main.tsx
-PASS syntax src/data.ts
-PASS syntax src/supabase.ts
-PASS first missing user emits snapshot
-PASS unchanged missing user does not emit repeatedly
-PASS missing user recovers after provisioning
-PASS query error reported
-PASS same data re-emits after error
-PASS service worker clones before response consumption
-PASS cache failure preserves network response
-PASS auth, cross-origin and authorized requests bypass cache
+HadirYuk 0.8.2 - Hasil Uji Lokal, 30 Desember 2026
+
+PASS: npm ci --include=dev (Node 24).
+PASS: 145/145 unit dan contract test.
+PASS: npm run build, base /HadirYuk/ dengan konfigurasi Supabase dummy.
+PASS: npm run build, base / (kompatibilitas Vercel/custom domain).
+PASS: Chromium 390x844 dan 1440x900, HTTP lokal /HadirYuk/.
+      Login tampil, tombol aktif, logo/manifest dimuat, scope PWA benar,
+      tidak ada HTTP >=400 atau error JavaScript pada halaman login.
+PASS: reload offline dengan PWA scope /HadirYuk/.
+
+Catatan: build Vite memberi warning ukuran chunk XLSX sekitar 500 kB (bukan error).
+Belum diuji dengan proyek Supabase produksi, login akun sebenarnya, atau workflow
+yang dijalankan pada repository GitHub pengguna. Tidak ada SQL, Edge Function,
+data akun, ataupun perubahan antrean absensi pada patch.
+PASS: halaman login/PWA root juga berhasil di Chromium desktop.

@@ -1,3 +1,4 @@
+import {appPath} from './app-path';
 import {createContext,useContext,useEffect,useRef,useState,type ReactNode} from 'react';
 import {RefreshCw,WifiOff,X} from 'lucide-react';
 // Never reload automatically: the user may be entering data or scanning a card.
@@ -18,7 +19,7 @@ export function AppStatus({children}:{children:ReactNode}){
   navigator.serviceWorker.addEventListener('controllerchange',controller);
   document.addEventListener('visibilitychange',check);window.addEventListener('online',check);
   const interval=window.setInterval(check,15*60*1000);
-  void navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(r=>{if(!live)return;reg.current=r;r.addEventListener('updatefound',found);found();check()}).catch(()=>{if(live)setError('Pembaruan aplikasi tidak dapat diperiksa. Fitur offline mungkin belum tersedia.')});
+  void navigator.serviceWorker.register(appPath('sw.js'),{scope:appPath(),updateViaCache:'none'}).then(r=>{if(!live)return;reg.current=r;r.addEventListener('updatefound',found);found();check()}).catch(()=>{if(live)setError('Pembaruan aplikasi tidak dapat diperiksa. Fitur offline mungkin belum tersedia.')});
   return()=>{live=false;window.clearInterval(interval);window.clearTimeout(timer.current);reg.current?.removeEventListener('updatefound',found);installing?.removeEventListener('statechange',state);navigator.serviceWorker.removeEventListener('controllerchange',controller);document.removeEventListener('visibilitychange',check);window.removeEventListener('online',check)};
  },[]);
  function apply(){if(busy||!online)return;if(!window.confirm('Pastikan formulir telah disimpan dan pemindaian selesai. Halaman akan dimuat ulang. Antrean absensi yang sudah tersimpan lokal tidak dihapus. Lanjutkan?'))return;

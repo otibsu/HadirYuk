@@ -20,7 +20,7 @@ export function readStartupConfig(urlValue,keyValue) {
   const fail=(code,message)=>({ok:false,code,message});
   if(kind==='secret')return fail('KEY_SECRET','Gunakan publishable key atau anon key, bukan service_role/secret key.');
   if(kind==='invalid')return fail('KEY_INVALID','VITE_SUPABASE_PUBLISHABLE_KEY tidak valid. Gunakan publishable key atau anon key dari proyek Supabase.');
-  if(!url||kind==='missing')return fail('CONFIG_MISSING','Supabase belum dikonfigurasi. Isi VITE_SUPABASE_URL dan VITE_SUPABASE_PUBLISHABLE_KEY pada pengaturan Vercel, lalu deploy ulang.');
+  if(!url||kind==='missing')return fail('CONFIG_MISSING','Supabase belum dikonfigurasi. Isi VITE_SUPABASE_URL dan VITE_SUPABASE_PUBLISHABLE_KEY pada variabel GitHub Actions atau pengaturan hosting, lalu deploy ulang.');
   try{
     const parsed=new URL(url);
     const local=['localhost','127.0.0.1','[::1]'].includes(parsed.hostname);

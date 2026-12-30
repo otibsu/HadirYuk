@@ -14,6 +14,9 @@ export const requiredFiles=[
   "scripts/build-sw.mjs",
   "scripts/preflight.mjs",
   "vercel.json",
+  "src/deployment-path.mjs",
+  "src/deployment-path.d.mts",
+  "src/app-path.ts",
   "src/Academic.tsx",
   "src/AccountCenter.tsx",
   "src/Admin.tsx",
@@ -69,7 +72,7 @@ export function inspectFiles(root){
   function exact(path){let current=root;try{for(const segment of path.split('/')){if(!readdirSync(current).includes(segment))return false;current=join(current,segment)}return statSync(current).isFile()&&statSync(current).size>0}catch{return false}}
   return requiredFiles.filter(file=>!exact(file));
 }
-export async function inspectEnvironment(env){
+export async function inspectEnvironment(env,requireConfig=false){
   const {keyKind,readStartupConfig}=await import('../src/startup-policy.mjs');
   const warnings=[],errors=[];
   for(const [name,value] of Object.entries(env))if(/^VITE_.*(?:SERVICE_ROLE|SECRET_KEY)/i.test(name)&&String(value||'').trim())errors.push('Variabel '+name+' tidak boleh digunakan pada frontend.');
@@ -77,6 +80,7 @@ export async function inspectEnvironment(env){
   const cfg=readStartupConfig(env.VITE_SUPABASE_URL,env.VITE_SUPABASE_PUBLISHABLE_KEY);
   if(kind==='secret'||kind==='invalid')errors.push(cfg.message);
   else if(!cfg.ok&&/[?#@]/.test(String(env.VITE_SUPABASE_URL||'')))errors.push('VITE_SUPABASE_URL tidak boleh menyertakan kredensial, query atau fragmen. Gunakan URL proyek.');
+  else if(!cfg.ok&&requireConfig)errors.push(cfg.message+' Periksa Settings → Secrets and variables → Actions → Variables.');
   else if(!cfg.ok)warnings.push(cfg.message+' Build dilanjutkan agar halaman konfigurasi tetap dapat dibuka.');
   return {warnings,errors};
 }
@@ -91,7 +95,7 @@ async function main(){
   }
   const pkg=JSON.parse(readFileSync(join(root,'package.json'),'utf8')),lock=JSON.parse(readFileSync(join(root,'package-lock.json'),'utf8'));
   if(pkg.version!==lock.version||pkg.version!==lock.packages?.['']?.version){console.error('[HADIRYUK PREFLIGHT] package.json dan package-lock.json tidak satu versi. Unggah keduanya dari patch yang sama.');process.exitCode=1;return}
-  const {warnings,errors}=await inspectEnvironment(loadEnv('production',root,'VITE_'));
+  const {warnings,errors}=await inspectEnvironment(loadEnv('production',root,'VITE_'),process.env.HADIRYUK_REQUIRE_CONFIG==='true');
   for(const warning of warnings)console.warn('[HADIRYUK PREFLIGHT] '+warning);
   if(errors.length){for(const error of errors)console.error('[HADIRYUK PREFLIGHT] '+error);process.exitCode=1;return}
   console.log('[HADIRYUK PREFLIGHT] '+requiredFiles.length+' file build tersedia. Lanjutkan TypeScript dan Vite.');

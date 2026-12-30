@@ -4,18 +4,18 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
   <meta name="theme-color" content="#2563eb"/>
-  <link rel="icon" href="/icons/logo.svg"/>
-  <link rel="manifest" href="/manifest.webmanifest"/>
+  <link rel="icon" href="%BASE_URL%icons/logo.svg"/>
+  <link rel="manifest" href="%BASE_URL%manifest.webmanifest"/>
   <title>HadirYuk — Kehadiran Sekolah</title>
   <style>
     .hy-boot{min-height:92vh;display:grid;place-content:center;justify-items:center;gap:12px;padding:20px;box-sizing:border-box;text-align:center;color:#173657;font-family:system-ui,sans-serif}.hy-boot h1{font-size:22px;margin:0}.hy-boot p{max-width:32em;margin:0;color:#52647b;line-height:1.5}.hy-boot img{width:64px;height:64px}.hy-boot a{color:#184c92;padding:10px 14px;border:1px solid #b9cde8;border-radius:8px;text-decoration:none;font-weight:600}.hy-boot [hidden]{display:none}
   </style>
 </head>
 <body>
-  <div id="root"><main id="hy-boot" class="hy-boot" role="status"><img src="/icons/logo.svg" alt="HadirYuk"/><h1>Memuat HadirYuk…</h1><p id="hy-boot-message">Menyiapkan aplikasi. Mohon tunggu.</p><a id="hy-boot-reload" href="/" hidden>Muat ulang aplikasi</a><noscript><p>Aktifkan JavaScript untuk menggunakan HadirYuk.</p></noscript></main></div>
+  <div id="root"><main id="hy-boot" class="hy-boot" role="status"><img src="%BASE_URL%icons/logo.svg" alt="HadirYuk"/><h1>Memuat HadirYuk…</h1><p id="hy-boot-message">Menyiapkan aplikasi. Mohon tunggu.</p><a id="hy-boot-reload" href="%BASE_URL%" hidden>Muat ulang aplikasi</a><noscript><p>Aktifkan JavaScript untuk menggunakan HadirYuk.</p></noscript></main></div>
   <script>
     (function(){
-      function show(){var root=document.getElementById('hy-boot');if(!root)return;document.getElementById('hy-boot-message').textContent='Aplikasi belum dimuat. Periksa koneksi atau deployment, lalu buka ulang. Antrean absensi lokal tidak dihapus.';document.getElementById('hy-boot-reload').hidden=false;}
+      function show(){var root=document.getElementById('hy-boot');if(!root)return;document.getElementById('hy-boot-message').textContent=location.hostname.endsWith('.github.io')&&document.querySelector('script[src$="/main.tsx"]')?'GitHub Pages masih menampilkan source TypeScript. Buka Settings → Pages → Source: GitHub Actions, lalu jalankan workflow Deploy HadirYuk to GitHub Pages.':'Aplikasi belum dimuat. Periksa koneksi atau deployment, lalu buka ulang. Antrean absensi lokal tidak dihapus.';document.getElementById('hy-boot-reload').hidden=false;}
       window.setTimeout(show,12000);
       window.addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT')show();},true);
     })();
